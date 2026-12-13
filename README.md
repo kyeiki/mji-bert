@@ -149,9 +149,11 @@ POCO F6. It lowers PSS by 62–69% on the emulator and the Aquos R3 and by 53–
 (measured alone). The six-layer student runs about twice as fast as the teacher. The ultra-light
 student has 9% of the teacher's parameters but the same latency everywhere, because it executes 12
 layers of BERT-base width with weights shared across layers: sharing saves storage, not
-computation. The Aquos R3 is slower than the 4-core emulator and faster than the 2-core emulator.
-On the POCO F6 under sustained load, INT8 models are faster than on both emulators (student
-6-layer INT8 39 ms against 75 and 71 ms), while FP32 models are about as slow as on the Aquos R3
+computation. The Aquos R3 is slower than the 4-core emulator for every model; against the 2-core emulator its
+INT8 models are faster (48–102 ms against 71–143 ms) and its FP32 models are about equal (126–281 ms
+against 133–257 ms). On the POCO F6 under sustained load, INT8 models ran about as fast as on the
+4-core emulator (student 6-layer INT8 39 ms against 38 ms; teacher INT8 79 against 75 ms) and faster
+than on the Aquos R3 (48 and 102 ms), while FP32 models were about as slow as on the Aquos R3
 (teacher FP32 277 against 281 ms) and slower than on the 4-core emulator (148 ms). Emulator numbers
 therefore do not predict a phone's latency in absolute terms, and on the POCO F6 the latency also
 depends on how warm the phone is: teacher FP32 took 205–273 ms in the runs started cool and

@@ -223,9 +223,9 @@ atau `--select pocof6s5=2-6`.
   menit antar run, kelambatan itu tidak terjadi.
 - **Di POCO F6 (beban berkelanjutan, batas frekuensi 1,59 / 1,46 GHz) INT8 2,6–3,5× lebih cepat dari
   FP32**, lebih besar daripada di emulator (1,8–2,0×) dan di Aquos R3 (2,6–2,8×); PSS sendirian INT8
-  40–47% dari FP32. INT8 di HP ini lebih cepat daripada di emulator 4 core dan di Aquos R3 (student
-  6-layer 39 ms vs 75 dan 48 ms), sedangkan FP32 lebih lambat daripada di emulator 4 core (teacher
-  277 vs 148 ms) dan sama dengan Aquos R3 (277 vs 281 ms).
+  40–47% dari FP32. INT8 di HP ini sepadan dengan emulator 4 core (student 6-layer 39 ms vs 38;
+  teacher 79 vs 75) dan lebih cepat daripada Aquos R3 (48 dan 102 ms), sedangkan FP32 lebih lambat
+  daripada di emulator 4 core (teacher 277 vs 148 ms) dan sama dengan Aquos R3 (277 vs 281 ms).
 - **Latensi di POCO F6 bergantung pada keadaan termalnya:** teacher FP32 205–273 ms dalam seri mulai
   dingin, 272–322 ms setelah beberapa menit beban, 275–344 ms saat sudah panas; teacher INT8 57–92,
   72–95, dan 81–116 ms.
