@@ -1,0 +1,11 @@
+teacher       kosakata 30521 token
+teacher       int8 |  125.3 MB | MatMulInteger 74, MatMul berbobot tersisa 0 | Macro-F1 ORT-CPU 0.7542 vs tercatat 0.7513 (selisih +0.0029) | 97 s
+             |Δprob| terhadap FP32 tersimpan: di sini 0.0030, tercatat di mesin run 0.0030 | keputusan label yang berubah: 28 dari 15744
+student6      kosakata 30521 token
+student6      int8 |   82.4 MB | MatMulInteger 38, MatMul berbobot tersisa 0 | Macro-F1 ORT-CPU 0.7165 vs tercatat 0.7225 (selisih -0.0060) | 48 s
+             |Δprob| terhadap FP32 tersimpan: di sini 0.0028, tercatat di mesin run 0.0027 | keputusan label yang berubah: 53 dari 15744
+student_lite  kosakata 29999 token
+student_lite  int8 |   12.4 MB | MatMulInteger 75, MatMul berbobot tersisa 0 | Macro-F1 ORT-CPU 0.7361 vs tercatat 0.7450 (selisih -0.0089) | 93 s
+             |Δprob| terhadap FP32 tersimpan: di sini 0.0164, tercatat di mesin run 0.0170 | keputusan label yang berubah: 242 dari 15744
+selisih terbesar: FP32 0.0000, INT8 0.0089
+kode keluar: 0

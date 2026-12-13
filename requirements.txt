@@ -1,0 +1,17 @@
+# Paket selain torch. Versi di bawah ini adalah versi yang dipakai saat menguji notebook (Python 3.11).
+# torch dipasang terpisah oleh setup_env.sh sesuai versi driver NVIDIA, karena build default
+# torch 2.15.0 di PyPI memakai CUDA 13 yang menuntut driver >= 580.
+transformers==5.22.0
+tokenizers==0.23.3
+huggingface_hub==2.7.0
+safetensors==0.8.0
+accelerate==1.16.0
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxscript==0.7.2
+scikit-learn==1.9.1
+pandas==3.1.2
+numpy==2.4.6
+scipy==1.17.1
+kagglehub==1.0.3
+tqdm==4.70.1

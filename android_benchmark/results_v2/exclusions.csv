@@ -1,0 +1,10 @@
+profil,run,model,alasan
+aquosr3,6,*,"run tidak sah: aplikasi berjalan di belakang kunci layar (latar belakang); semua model 3,3-3,9x lebih lambat"
+aquosr3,3,teacher_int8.onnx,"pembatasan frekuensi CPU oleh mitigasi termal setelah run beruntun (median 185 ms; 101-105 ms tanpa pembatasan)"
+aquosr3,4,teacher_fp32.onnx,"pembatasan frekuensi CPU oleh mitigasi termal setelah run beruntun (median 528 ms; 286-293 ms tanpa pembatasan)"
+aquosr3,4,teacher_int8.onnx,"pembatasan frekuensi CPU oleh mitigasi termal setelah run beruntun (median 198 ms; 101-105 ms tanpa pembatasan)"
+aquosr3,5,teacher_fp32.onnx,"pembatasan frekuensi CPU oleh mitigasi termal setelah run beruntun (median 549 ms; 286-293 ms tanpa pembatasan)"
+aquosr3,5,teacher_int8.onnx,"pembatasan frekuensi CPU oleh mitigasi termal setelah run beruntun (median 210 ms; 101-105 ms tanpa pembatasan)"
+low,1,*,"host dipakai berat saat run (beban CPU host +-70%): seluruh run 2x lebih lambat"
+low,2,*,"host dipakai berat saat run (beban CPU host +-70%): seluruh run 2x lebih lambat"
+low,3,*,"host dipakai berat saat run (beban CPU host +-70%): seluruh run 2x lebih lambat"

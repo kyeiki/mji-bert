@@ -1,0 +1,11 @@
+--------- beginning of system
+--------- beginning of main
+12-13 12:35:37.777 19874 19874 D MJI_BENCH: MJI Benchmark - on-device IndoBERT inference
+12-13 12:35:37.845 19874 19899 D MJI_BENCH: Device: SHV44 (Android 11)
+12-13 12:35:37.846 19874 19899 D MJI_BENCH: Model ditemukan: 1; seq=128, warmup=10, iterasi=100
+12-13 12:35:37.867 19874 19899 D MJI_BENCH: (memakai vocab khusus: teacher_int8.onnx.vocab)
+12-13 12:35:37.890 19874 19899 D MJI_BENCH: ---- teacher_int8.onnx (125.3 MB) ----
+12-13 12:35:38.763 19874 19899 D MJI_BENCH: load_ms=873
+12-13 12:35:49.259 19874 19899 D MJI_BENCH: RESULT|teacher_int8.onnx|125.3|96.0|91.0|84.0|147.0|268.7|7.7
+12-13 12:35:49.292 19874 19899 D MJI_BENCH: ==== SELESAI SEMUA MODEL ====
+12-13 12:35:49.294 19874 19899 D MJI_BENCH: results.txt tersimpan di /storage/emulated/0/Android/data/com.mji.benchmark/files

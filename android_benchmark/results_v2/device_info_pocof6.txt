@@ -1,0 +1,60 @@
+Xiaomi POCO F6 (24069PC21G, peridot_global), dibaca lewat adb 13 Des 2026
+ro.product.manufacturer = Xiaomi
+ro.product.brand = POCO
+ro.product.marketname = POCO F6
+ro.product.model = 24069PC21G
+ro.product.device = peridot
+ro.soc.model = SM8635 (Snapdragon 8s Gen 3), ro.board.platform = pineapple
+ro.product.cpu.abi = arm64-v8a
+ro.build.version.release = 16
+ro.build.version.sdk = 36
+ro.build.display.id = BP2A.250605.031.A3
+ro.build.version.security_patch = 2026-07-01
+ro.mi.os.version.name = OS3.0 (HyperOS)
+kernel = 6.1.138-android14-11-g0c3d559bcd85-ab1452942294
+--- CPU: 8 core dalam tiga kelompok frekuensi (governor walt)
+cpu0-2   Cortex-A520 (CPU part 0xd80, kapasitas 380)   maksimum 2.016.000 kHz
+cpu3-6   Cortex-A720 (CPU part 0xd81, kapasitas 873)   cpuinfo_max 2.803.200 kHz; batas saat diam 2.572.800 kHz
+cpu7     Cortex-X4  (CPU part 0xd82, kapasitas 1024)   cpuinfo_max 3.014.400 kHz; batas saat diam 2.668.800 kHz
+--- /proc/meminfo
+MemTotal:        11542568 kB
+--- baterai saat mulai (11:00)
+  USB powered: true
+  status: 2 (mengisi)
+  level: 86
+  temperature: 364
+--- pengaturan awal: airplane_mode_on / stay_on_while_plugged_in / screen_off_timeout / low_power
+airplane_mode_on = 1 (sudah aktif sebelum sesi; tidak diubah)
+stay_on_while_plugged_in = 15 (sudah aktif sebelum sesi; tidak diubah)
+screen_off_timeout = default
+low_power = 0
+--- resolusi layar
+Physical size: 1220x2712
+--- pemasangan
+MJIBenchmark.apk (versi 1.0, ONNX Runtime 1.17.0) dipasang lewat adb pukul 11:02. Percobaan pertama ditolak HyperOS (INSTALL_FAILED_USER_RESTRICTED); percobaan kedua berhasil setelah dialog AdbInstallActivity di layar HP dikonfirmasi. Dua belas berkas (6 ONNX + 6 vocab) di-push ke /sdcard/Android/data/com.mji.benchmark/files/models/; ukuran di HP sama dengan ukuran sumber.
+--- kondisi sesi (11:06-12:16)
+layar menyala dan aplikasi di latar depan (diperiksa sebelum tiap run), mengisi daya lewat USB (baterai 86% -> 85%; suhu baterai 35,3-42,2 C), mode pesawat aktif, hemat daya mati. Tiap run: force-stop -> buka aplikasi, per model 10 warm-up + 100 iterasi, seq 128, batch 1.
+--- perilaku termal: batas frekuensi CPU berubah dalam hitungan detik (scaling_max_freq)
+saat diam dan dingin (zona CPU 40-41 C): cpu3-6 dibatasi 2.572.800 kHz, cpu7 2.668.800 kHz. Nilai ini sudah di bawah cpuinfo_max dan dipakai sebagai syarat "pendingin" di seri A.
+10-15 detik setelah beban mulai: 2.188.800 / 2.304.000 kHz; selanjutnya 2.073.600 / 2.150.400; selanjutnya 1.920.000 / 2.150.400. Zona termal CPU terbaca 80-93 C selama beban.
+dengan beban terus-menerus: 1.824.000 / 1.900.800, lalu 1.593.600 / 1.459.200; setelah +-1 jam pengujian (baterai 42 C) turun lagi sampai 1.401.600 / 1.324.800.
+setelah satu run berhenti, batas kembali ke nilai diam dalam 2-5 menit. Dalam jeda 20-30 detik pun batas cpu7 sudah naik satu tingkat, lalu turun lagi 10-15 detik setelah beban berikutnya mulai. Jadi model pertama dalam tiap run selalu terukur saat batas sedang pulih atau sedang turun.
+tidak ada core yang di-pause atau dicabut selama sesi (8 core daring; cooling device pause-cpu* dan cpu-hotplug* tetap di tingkat 0; catatan baru tersedia mulai seri B).
+pencatat sensor: suhu baterai, zona termal CPU tertinggi, batas frekuensi 8 core; skala +-13 detik (seri A) dan 5 detik (seri B, C, uji sendirian).
+--- seri A: mulai dingin, run 1-5 (pocof6_run1..5.txt), 11:06-11:35, TIDAK DIPAKAI DI TABEL
+jeda >= 5 menit antar run, dan run baru dimulai setelah batas frekuensi kembali ke nilai diam (2-5 menit setelah run sebelumnya). Protokolnya sama dengan protokol tabel Aquos R3, tetapi di HP ini batas frekuensi turun bertahap di dalam run: model yang diukur lebih awal berjalan di batas yang lebih tinggi, dan model berjendela ukur pendek (INT8) kadang terukur tepat saat batas berubah.
+median tiap run (ms) run 1/2/3/4/5: student6 FP32 91/92/94/94/94; student6 INT8 26/70/28/65/54; ultra-light FP32 205/208/204/205/204; ultra-light INT8 57/58/129/58/73; teacher FP32 207/208/205/273/263; teacher INT8 60/57/92/75/86.
+latensi minimum tiap run rapat (student6 INT8 26-37 ms; ultra-light INT8 55-59; teacher INT8 56-71; teacher FP32 202-206), jadi lebar rentang median berasal dari peralihan batas frekuensi di dalam jendela ukur, bukan dari variasi acak antar run.
+--- seri B: beban berkelanjutan, jeda 30 detik, run 1-6 (pocof6s_run1..6.txt), 11:35-11:52, INI YANG DIPAKAI DI TABEL (run 2-6)
+dimulai satu menit setelah seri A berakhir (HP hangat, baterai 39 C). Run 1 = pemanasan (batas masih turun bertahap), tidak dipakai. Pada run 2-6, lima model terakhir diukur di batas 1.593.600 / 1.459.200 kHz (run 5: tiga model terakhir sampai 1.401.600 / 1.324.800). Model pertama (student6 FP32) diukur +-20 detik setelah run sebelumnya berakhir, saat batas cpu7 sudah pulih: 2.150.400 kHz (run 2), 1.900.800 (run 3), 1.651.200 (run 4-5), 1.459.200 (run 6). Suhu baterai 39,7-41,8 C.
+median tiap run (ms) run 1/2/3/4/5/6: student6 FP32 102/102/102/103/103/131; student6 INT8 74/40/37/36/39/39; ultra-light FP32 283/273/269/292/271/297; ultra-light INT8 78/79/73/98/85/82; teacher FP32 316/273/277/272/313/322; teacher INT8 78/72/95/74/94/79.
+--- uji PSS sendirian (pocof6_solo/pocof6solo_run1..6.txt), 11:52-12:00
+tiap model dijalankan sendirian (model lain disembunyikan sementara dengan akhiran .off, lalu dikembalikan; jumlah berkas di folder diperiksa kembali 12), jeda 45 detik; urutan run 1-6 = urutan abjad nama model. Tujuan: memisahkan kebutuhan memori model dari sisa memori model sebelumnya di proses yang sama.
+PSS sendirian (MB): student6 FP32 633,8; student6 INT8 279,3; ultra-light FP32 529,9; ultra-light INT8 247,0; teacher FP32 977,1; teacher INT8 386,3.
+PSS saat keenam model berjalan berurutan (rentang dari 17 run seri A, B, C): 633-639; 433-456; 556-579; 556-575; 980-1.023; 375-675. Selisihnya adalah memori model sebelumnya yang belum dilepas saat PSS diukur. Di tabel POCO F6 dipakai PSS sendirian.
+median latensi saat dijalankan sendirian (ms): 136; 29; 263; 56; 267; 56. Tidak dipakai: jendela ukurnya pendek dan dimulai setelah jeda 45 detik, saat batas frekuensi sudah pulih sebagian.
+--- seri C: beban berkelanjutan, jeda 5 detik, run 1-6 (pocof6s5_run1..6.txt), 12:01-12:16, bukti tambahan, TIDAK DIPAKAI DI TABEL
+dijalankan untuk memeriksa apakah jeda singkat membuat model pertama terukur di batas yang sama dengan model lain. Hasil: pada run 3-6 batas sudah 1.593.600 / 1.459.200 saat model pertama diukur (pada run 2 cpu7 sempat 1.651.200), tetapi HP sudah panas (baterai 40,7-42,2 C) sehingga batas model berikutnya turun lebih dalam (cpu7 1.324.800 pada 24 dari 63 sampel) dan latensinya 5-18% lebih tinggi daripada seri B.
+median tiap run (ms) run 1/2/3/4/5/6: student6 FP32 111/105/143/138/147/143; student6 INT8 28/40/41/47/40/42; ultra-light FP32 267/277/303/288/319/347; ultra-light INT8 71/74/74/87/121/84; teacher FP32 281/275/294/326/344/333; teacher INT8 76/93/81/82/96/116.
+--- setelah sesi (12:17)
+tidak ada pengaturan yang diubah, jadi tidak ada yang perlu dikembalikan (stay_on_while_plugged_in tetap 15, mode pesawat tetap aktif). Aplikasi dihentikan; aplikasi dan model (1,0 GB) masih terpasang. Batas frekuensi masih 1.593.600 / 1.459.200 saat sesi berakhir.

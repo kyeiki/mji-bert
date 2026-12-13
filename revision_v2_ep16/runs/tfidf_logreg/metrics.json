@@ -1,0 +1,105 @@
+{
+ "name": "tfidf_logreg",
+ "kind": "baseline",
+ "seed": null,
+ "lr": null,
+ "alpha": null,
+ "temperature": null,
+ "distilled": false,
+ "params": null,
+ "smoke": false,
+ "dev_tiny": false,
+ "env": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "transformers": "5.22.0",
+  "tokenizers": "0.23.3",
+  "scikit_learn": "1.9.1",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scipy": "1.17.1",
+  "onnxruntime": "1.32.0",
+  "onnx": "1.23.2"
+ },
+ "split_hash": "6cc7abec70f531ad",
+ "best_val_macro_f1": 0.6668417150138577,
+ "epochs_run": 0,
+ "history": [],
+ "thresholds": [
+  0.5,
+  0.45,
+  0.3,
+  0.25,
+  0.2,
+  0.2,
+  0.1,
+  0.1,
+  0.35,
+  0.3,
+  0.2,
+  0.2
+ ],
+ "val": {
+  "macro_f1": 0.6668417150138577,
+  "micro_f1": 0.7324239244491081,
+  "hamming": 0.09673748103186647,
+  "subset_acc": 0.5462822458270106
+ },
+ "test": {
+  "macro_f1": 0.6839285709854064,
+  "micro_f1": 0.7405424696645253,
+  "hamming": 0.09235264227642276,
+  "subset_acc": 0.5838414634146342
+ },
+ "train": {
+  "macro_f1": 0.8117922355253353,
+  "micro_f1": 0.8527635856943799,
+  "hamming": 0.052637821425182654,
+  "subset_acc": 0.7090805579276971
+ },
+ "val_fixed05": {
+  "macro_f1": 0.46656883146745615,
+  "micro_f1": 0.6645948945615983,
+  "hamming": 0.09553616590794133,
+  "subset_acc": 0.5660091047040972
+ },
+ "test_fixed05": {
+  "macro_f1": 0.4782654331125679,
+  "micro_f1": 0.6702174877940523,
+  "hamming": 0.09438516260162602,
+  "subset_acc": 0.583079268292683
+ },
+ "per_label_f1_test": [
+  0.8068506184586108,
+  0.8694779116465864,
+  0.7047146401985112,
+  0.680306905370844,
+  0.6187050359712231,
+  0.6909090909090909,
+  0.5384615384615384,
+  0.5454545454545454,
+  0.7525773195876289,
+  0.6684141546526867,
+  0.5931758530183727,
+  0.7380952380952381
+ ],
+ "label_cols": [
+  "HS",
+  "Abusive",
+  "HS_Individual",
+  "HS_Group",
+  "HS_Religion",
+  "HS_Race",
+  "HS_Physical",
+  "HS_Gender",
+  "HS_Other",
+  "HS_Weak",
+  "HS_Moderate",
+  "HS_Strong"
+ ],
+ "int8": null,
+ "seconds_total": 23.0
+}

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# experiment outputs that are not shipped
+teachers/
+revision_v2_smoke/
+logs/
+*.tar.gz
+
+# models and build artefacts: too large for git, attached to releases instead
+*.onnx
+*.safetensors
+*.apk
+
+# Android / IDE
+.idea/
+android_benchmark/IndoBERTBenchmark/.gradle/
+android_benchmark/IndoBERTBenchmark/build/
+android_benchmark/IndoBERTBenchmark/app/build/
+android_benchmark/IndoBERTBenchmark/local.properties

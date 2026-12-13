@@ -1,0 +1,61 @@
+# jam:menit:detik; batt = suhu baterai (0,1 C); tcpu = suhu zona termal CPU tertinggi (0,1 C); tq, txo = termistor quiet_therm, xo-therm (0,1 C; -1 bila tidak ada); on = core CPU daring; pause, hotplug = jumlah tingkat cooling device pause-cpu*/cpu-hotplug*; cl0..cl2 = tingkat cpu-cluster0..2; capN = frekuensi maksimum yang diizinkan cpuN (kHz); stN = tingkat pembatas cpufreq cpuN (0 = tanpa pembatasan); f3, f7 = frekuensi sesaat cpu3, cpu7 (kHz)
+# protokol: aquosr3solo satu model per run (urutan abjad), jeda 45 detik; model lain disembunyikan (.off)
+# run 1 = student6_fp32.onnx: model di folder = 1
+12:28:39 batt=33200 tcpu=42800 tq=-1 txo=36291 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=2841600
+# mulai run 1: 12:28:40
+# run 1 di layar: mCurrentFocus=Window{2ef9196 u0 com.mji.benchmark/com.mji.benchmark.MainActivity}
+12:28:45 batt=33200 tcpu=84900 tq=-1 txo=38727 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:28:52 batt=33200 tcpu=84900 tq=-1 txo=43973 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:28:59 batt=33500 tcpu=57100 tq=-1 txo=46368 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:29:06 batt=33500 tcpu=49400 tq=-1 txo=43419 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+# run 1 selesai
+# run 2 = student6_int8.onnx: model di folder = 1
+12:29:56 batt=33500 tcpu=43200 tq=-1 txo=36750 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=1171200
+# mulai run 2: 12:29:57
+# run 2 di layar: mCurrentFocus=Window{fcbd017 u0 com.mji.benchmark/com.mji.benchmark.MainActivity}
+12:30:03 batt=34000 tcpu=84900 tq=-1 txo=39856 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:30:10 batt=34000 tcpu=49000 tq=-1 txo=41042 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=1171200
+# run 2 selesai
+# run 3 = student_lite_fp32.onnx: model di folder = 1
+12:31:01 batt=33700 tcpu=42400 tq=-1 txo=36672 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=1056000
+# mulai run 3: 12:31:01
+# run 3 di layar: mCurrentFocus=Window{6632b2d u0 com.mji.benchmark/com.mji.benchmark.MainActivity}
+12:31:07 batt=34000 tcpu=83400 tq=-1 txo=39406 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:31:14 batt=34000 tcpu=85300 tq=-1 txo=44746 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:31:21 batt=34000 tcpu=84500 tq=-1 txo=47624 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:31:28 batt=34500 tcpu=84900 tq=-1 txo=49347 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:31:35 batt=34500 tcpu=59800 tq=-1 txo=49608 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:31:42 batt=34500 tcpu=51300 tq=-1 txo=45955 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=1804800
+12:31:49 batt=34200 tcpu=48600 tq=-1 txo=43332 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+# run 3 selesai
+# run 4 = student_lite_int8.onnx: model di folder = 1
+12:32:40 batt=34500 tcpu=44400 tq=-1 txo=37936 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=940800
+# mulai run 4: 12:32:41
+# run 4 di layar: mCurrentFocus=Window{8aba025 u0 com.mji.benchmark/com.mji.benchmark.MainActivity}
+12:32:46 batt=34500 tcpu=83800 tq=-1 txo=40439 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:32:53 batt=34700 tcpu=84900 tq=-1 txo=45412 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:33:00 batt=34700 tcpu=51700 tq=-1 txo=44158 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:33:07 batt=34700 tcpu=47800 tq=-1 txo=42076 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+# run 4 selesai
+# run 5 = teacher_fp32.onnx: model di folder = 1
+12:33:57 batt=34700 tcpu=44800 tq=-1 txo=37845 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+# mulai run 5: 12:33:58
+# run 5 di layar: mCurrentFocus=Window{4a87ae1 u0 com.mji.benchmark/com.mji.benchmark.MainActivity}
+12:34:03 batt=34700 tcpu=84100 tq=-1 txo=40178 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:34:10 batt=34700 tcpu=84100 tq=-1 txo=45462 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:34:17 batt=35200 tcpu=85300 tq=-1 txo=48382 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:34:25 batt=35200 tcpu=84100 tq=-1 txo=50086 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=1920000 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:34:32 batt=35200 tcpu=84100 tq=-1 txo=51068 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:34:39 batt=35200 tcpu=52900 tq=-1 txo=47910 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:34:46 batt=35200 tcpu=50200 tq=-1 txo=44908 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+# run 5 selesai
+# run 6 = teacher_int8.onnx: model di folder = 1
+12:35:36 batt=35500 tcpu=45500 tq=-1 txo=38865 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+# mulai run 6: 12:35:37
+# run 6 di layar: mCurrentFocus=Window{842f01b u0 com.mji.benchmark/com.mji.benchmark.MainActivity}
+12:35:42 batt=35500 tcpu=84100 tq=-1 txo=41299 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1785600 f7=2841600
+12:35:49 batt=35500 tcpu=83000 tq=-1 txo=46044 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:35:56 batt=35500 tcpu=52100 tq=-1 txo=45197 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+12:36:03 batt=35500 tcpu=48200 tq=-1 txo=43090 on=0-7 pause=0 hotplug=0 cl0=-1 cl1=-1 cl2=-1 cap0=1785600 cap1=1785600 cap2=1785600 cap3=1785600 cap4=2419200 cap5=2419200 cap6=2419200 cap7=2841600 st0=-1 st4=-1 st7=-1 f3=1478400 f7=825600
+# run 6 selesai
+# akhir: berkas di folder model = 12 (harus 12)

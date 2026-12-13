@@ -1,0 +1,9 @@
+MJI Benchmark - on-device IndoBERT inference
+
+Device: 24069PC21G (Android 16)
+Model ditemukan: 1; seq=128, warmup=10, iterasi=100
+(memakai vocab khusus: student_lite_int8.onnx.vocab)
+---- student_lite_int8.onnx (12.4 MB) ----
+load_ms=575
+RESULT|student_lite_int8.onnx|12.4|56.2|56.0|56.0|57.0|247.0|24.7
+==== SELESAI SEMUA MODEL ====

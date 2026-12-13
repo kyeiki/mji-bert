@@ -1,0 +1,13 @@
+ro.product.model = sdk_gphone64_x86_64
+ro.product.device = emu64xa
+ro.product.cpu.abi = x86_64
+ro.build.version.release = 17
+ro.build.version.sdk = 37
+ro.hardware = ranchu
+--- /proc/cpuinfo
+4
+model name	: AMD Ryzen 7 5800H with Radeon Graphics
+--- /proc/meminfo
+MemTotal:        4006180 kB
+MemFree:         1228924 kB
+MemAvailable:    2384276 kB

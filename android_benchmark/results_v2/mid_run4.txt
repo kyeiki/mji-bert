@@ -1,0 +1,29 @@
+MJI Benchmark - on-device IndoBERT inference
+
+Device: sdk_gphone64_x86_64 (Android 17)
+Model ditemukan: 6; seq=128, warmup=10, iterasi=100
+(memakai vocab khusus: student6_fp32.onnx.vocab)
+---- student6_fp32.onnx (327.8 MB) ----
+load_ms=1441
+RESULT|student6_fp32.onnx|327.8|74.6|74.0|69.0|85.0|560.2|7.0
+(memakai vocab khusus: student6_int8.onnx.vocab)
+---- student6_int8.onnx (82.4 MB) ----
+load_ms=371
+RESULT|student6_int8.onnx|82.4|38.9|38.0|36.0|54.0|193.2|10.4
+(memakai vocab khusus: student_lite_fp32.onnx.vocab)
+---- student_lite_fp32.onnx (47.1 MB) ----
+load_ms=609
+RESULT|student_lite_fp32.onnx|47.1|147.7|148.0|141.0|158.0|457.9|6.9
+(memakai vocab khusus: student_lite_int8.onnx.vocab)
+---- student_lite_int8.onnx (12.4 MB) ----
+load_ms=402
+RESULT|student_lite_int8.onnx|12.4|75.6|75.0|71.0|85.0|173.3|10.3
+(memakai vocab khusus: teacher_fp32.onnx.vocab)
+---- teacher_fp32.onnx (498.1 MB) ----
+load_ms=1549
+RESULT|teacher_fp32.onnx|498.1|147.8|147.0|141.0|167.0|904.5|6.9
+(memakai vocab khusus: teacher_int8.onnx.vocab)
+---- teacher_int8.onnx (125.3 MB) ----
+load_ms=728
+RESULT|teacher_int8.onnx|125.3|77.2|77.0|74.0|90.0|288.5|10.4
+==== SELESAI SEMUA MODEL ====

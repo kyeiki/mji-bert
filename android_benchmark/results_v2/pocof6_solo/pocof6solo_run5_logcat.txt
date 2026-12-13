@@ -1,0 +1,10 @@
+--------- beginning of main
+12-13 11:58:19.068 28319 28319 D MJI_BENCH: MJI Benchmark - on-device IndoBERT inference
+12-13 11:58:19.382 28319   897 D MJI_BENCH: Device: 24069PC21G (Android 16)
+12-13 11:58:19.382 28319   897 D MJI_BENCH: Model ditemukan: 1; seq=128, warmup=10, iterasi=100
+12-13 11:58:19.632 28319   897 D MJI_BENCH: (memakai vocab khusus: teacher_fp32.onnx.vocab)
+12-13 11:58:19.734 28319   897 D MJI_BENCH: ---- teacher_fp32.onnx (498.1 MB) ----
+12-13 11:58:20.803 28319   897 D MJI_BENCH: load_ms=1069
+12-13 11:58:50.382 28319   897 D MJI_BENCH: RESULT|teacher_fp32.onnx|498.1|272.4|267.0|222.0|377.0|977.1|7.6
+12-13 11:58:50.447 28319   897 D MJI_BENCH: ==== SELESAI SEMUA MODEL ====
+12-13 11:58:50.449 28319   897 D MJI_BENCH: results.txt tersimpan di /storage/emulated/0/Android/data/com.mji.benchmark/files

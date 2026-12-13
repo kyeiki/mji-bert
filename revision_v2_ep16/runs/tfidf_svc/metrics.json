@@ -1,0 +1,105 @@
+{
+ "name": "tfidf_svc",
+ "kind": "baseline",
+ "seed": null,
+ "lr": null,
+ "alpha": null,
+ "temperature": null,
+ "distilled": false,
+ "params": null,
+ "smoke": false,
+ "dev_tiny": false,
+ "env": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "transformers": "5.22.0",
+  "tokenizers": "0.23.3",
+  "scikit_learn": "1.9.1",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scipy": "1.17.1",
+  "onnxruntime": "1.32.0",
+  "onnx": "1.23.2"
+ },
+ "split_hash": "6cc7abec70f531ad",
+ "best_val_macro_f1": 0.6646975683206348,
+ "epochs_run": 0,
+ "history": [],
+ "thresholds": [
+  0.45,
+  0.5,
+  0.45,
+  0.45,
+  0.45,
+  0.45,
+  0.4,
+  0.4,
+  0.45,
+  0.4,
+  0.4,
+  0.45
+ ],
+ "val": {
+  "macro_f1": 0.6646975683206348,
+  "micro_f1": 0.7249357326478149,
+  "hamming": 0.10147951441578149,
+  "subset_acc": 0.5197268588770865
+ },
+ "test": {
+  "macro_f1": 0.6706177048525855,
+  "micro_f1": 0.7349627318426071,
+  "hamming": 0.09711636178861789,
+  "subset_acc": 0.5464939024390244
+ },
+ "train": {
+  "macro_f1": 0.9730797823863656,
+  "micro_f1": 0.9719492903772029,
+  "hamming": 0.009955087452952526,
+  "subset_acc": 0.9289306385805105
+ },
+ "val_fixed05": {
+  "macro_f1": 0.625208080877485,
+  "micro_f1": 0.7177577420619365,
+  "hamming": 0.09104704097116843,
+  "subset_acc": 0.590288315629742
+ },
+ "test_fixed05": {
+  "macro_f1": 0.6394670545298022,
+  "micro_f1": 0.7411368587839177,
+  "hamming": 0.08301575203252033,
+  "subset_acc": 0.6166158536585366
+ },
+ "per_label_f1_test": [
+  0.81053525913339,
+  0.8955223880597015,
+  0.6971736204576043,
+  0.5967741935483871,
+  0.6428571428571429,
+  0.672566371681416,
+  0.5161290322580645,
+  0.4838709677419355,
+  0.747141041931385,
+  0.6617466174661747,
+  0.5503685503685504,
+  0.7727272727272727
+ ],
+ "label_cols": [
+  "HS",
+  "Abusive",
+  "HS_Individual",
+  "HS_Group",
+  "HS_Religion",
+  "HS_Race",
+  "HS_Physical",
+  "HS_Gender",
+  "HS_Other",
+  "HS_Weak",
+  "HS_Moderate",
+  "HS_Strong"
+ ],
+ "int8": null,
+ "seconds_total": 0.5
+}

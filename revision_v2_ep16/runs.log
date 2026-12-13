@@ -1,0 +1,329 @@
+[2026-12-13 05:38:24] Notebook dimulai | output: ./revision_v2_ep16
+[2026-12-13 05:38:25] dataset: 13169 baris, 12 label
+[2026-12-13 05:38:25] duplikat: {'rows': 13169, 'unique_groups': 12903, 'duplicate_groups': 238, 'rows_in_duplicate_groups': 504, 'redundant_rows': 266, 'largest_group': 10, 'groups_with_conflicting_labels': 36, 'exact_duplicate_rows_after_cleaning': 153}
+[2026-12-13 05:38:25] split (baris): train 10539 / val 1318 / test 1312 | (kelompok): 10323 / 1291 / 1289 | tanpa kebocoran kelompok
+[2026-12-13 05:38:25] prevalensi label: simpangan relatif terbesar antar split 4.5% (label val) | tweet tanpa label: {'all': 5860, 'train': 4685, 'val': 586, 'test': 589}
+[2026-12-13 05:38:25] hash split: 6cc7abec70f531ad
+[2026-12-13 05:38:28] tokenizer teacher: 30521 token (vocab.txt 30521 baris) | laju [UNK] 0.0005 | terpotong di 128 token: 0.0% | OK
+[2026-12-13 05:38:28] tokenizer lite   : 29999 token (vocab.txt 29999 baris) | laju [UNK] 0.0005 | terpotong di 128 token: 0.0% | OK
+[2026-12-13 05:38:28] CELL 4 selesai
+[2026-12-13 05:38:28] CELL 5 siap
+[2026-12-13 05:38:29] CELL 6 siap
+[2026-12-13 05:38:29] CELL 7 siap
+[2026-12-13 05:38:29] rencana: 25 run terpilih (per paket {'R': 25}) | sudah selesai 0 | belum 25
+[2026-12-13 05:38:29] proyeksi kasar: 7.5 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 05:38:52] SELESAI tfidf_logreg | test Macro-F1 0.6839 | Micro-F1 0.7405 | Hamming 0.0924
+[2026-12-13 05:38:53] SELESAI tfidf_svc | test Macro-F1 0.6706 | Micro-F1 0.7350 | Hamming 0.0971
+[2026-12-13 05:38:53] AKAN DIJALANKAN 25 run
+[2026-12-13 05:38:53] MULAI teacher_sd42 | seed 42 | lr 2e-05 | alpha - | T -
+[2026-12-13 05:39:59]   teacher_sd42 epoch 1: loss 0.8784 | val Macro-F1 0.6016 (fix 0.5: 0.4755) | 65 s
+[2026-12-13 05:41:04]   teacher_sd42 epoch 2: loss 0.5327 | val Macro-F1 0.6952 (fix 0.5: 0.5939) | 64 s
+[2026-12-13 05:42:08]   teacher_sd42 epoch 3: loss 0.3641 | val Macro-F1 0.7247 (fix 0.5: 0.6879) | 64 s
+[2026-12-13 05:43:13]   teacher_sd42 epoch 4: loss 0.2472 | val Macro-F1 0.7290 (fix 0.5: 0.7004) | 64 s
+[2026-12-13 05:44:17]   teacher_sd42 epoch 5: loss 0.1713 | val Macro-F1 0.7417 (fix 0.5: 0.7297) | 64 s
+[2026-12-13 05:45:22]   teacher_sd42 epoch 6: loss 0.1217 | val Macro-F1 0.7527 (fix 0.5: 0.7395) | 64 s
+[2026-12-13 05:46:26]   teacher_sd42 epoch 7: loss 0.0874 | val Macro-F1 0.7439 (fix 0.5: 0.7241) | 64 s
+[2026-12-13 05:47:31]   teacher_sd42 epoch 8: loss 0.0643 | val Macro-F1 0.7553 (fix 0.5: 0.7432) | 64 s
+[2026-12-13 05:48:35]   teacher_sd42 epoch 9: loss 0.0491 | val Macro-F1 0.7692 (fix 0.5: 0.7539) | 64 s
+[2026-12-13 05:49:39]   teacher_sd42 epoch 10: loss 0.0374 | val Macro-F1 0.7669 (fix 0.5: 0.7536) | 64 s
+[2026-12-13 05:50:43]   teacher_sd42 epoch 11: loss 0.0283 | val Macro-F1 0.7695 (fix 0.5: 0.7530) | 64 s
+[2026-12-13 05:51:47]   teacher_sd42 epoch 12: loss 0.0239 | val Macro-F1 0.7620 (fix 0.5: 0.7534) | 64 s
+[2026-12-13 05:52:51]   teacher_sd42 epoch 13: loss 0.0178 | val Macro-F1 0.7643 (fix 0.5: 0.7540) | 64 s
+[2026-12-13 05:52:51]   teacher_sd42 early stopping di epoch 13
+[2026-12-13 05:53:45] SELESAI teacher_sd42 | val 0.7695 | test Macro-F1 0.7556 | Hamming 0.0678 | INT8 0.7530 | 13 epoch | 892 s
+[2026-12-13 05:53:45] MULAI s6_kd_sd42 | seed 42 | lr 2e-05 | alpha 0.5 | T 2.0
+[2026-12-13 05:54:38]   s6_kd_sd42 epoch 1: loss 0.8871 | val Macro-F1 0.7233 (fix 0.5: 0.6884) | 52 s
+[2026-12-13 05:55:31]   s6_kd_sd42 epoch 2: loss 0.7078 | val Macro-F1 0.7329 (fix 0.5: 0.7021) | 52 s
+[2026-12-13 05:56:23]   s6_kd_sd42 epoch 3: loss 0.6285 | val Macro-F1 0.7119 (fix 0.5: 0.6937) | 52 s
+[2026-12-13 05:57:16]   s6_kd_sd42 epoch 4: loss 0.5813 | val Macro-F1 0.7336 (fix 0.5: 0.7068) | 52 s
+[2026-12-13 05:58:08]   s6_kd_sd42 epoch 5: loss 0.5539 | val Macro-F1 0.7449 (fix 0.5: 0.7215) | 52 s
+[2026-12-13 05:59:01]   s6_kd_sd42 epoch 6: loss 0.5387 | val Macro-F1 0.7350 (fix 0.5: 0.7242) | 52 s
+[2026-12-13 05:59:53]   s6_kd_sd42 epoch 7: loss 0.5295 | val Macro-F1 0.7358 (fix 0.5: 0.7225) | 52 s
+[2026-12-13 05:59:53]   s6_kd_sd42 early stopping di epoch 7
+[2026-12-13 06:00:22] SELESAI s6_kd_sd42 | val 0.7449 | test Macro-F1 0.7242 | Hamming 0.0769 | INT8 0.7264 | 7 epoch | 397 s
+[2026-12-13 06:00:22]   proyeksi kasar: 6.6 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 06:00:22] MULAI s6_van_sd42 | seed 42 | lr 2e-05 | alpha - | T -
+[2026-12-13 06:00:57]   s6_van_sd42 epoch 1: loss 0.3559 | val Macro-F1 0.7186 (fix 0.5: 0.6688) | 34 s
+[2026-12-13 06:01:31]   s6_van_sd42 epoch 2: loss 0.1969 | val Macro-F1 0.7254 (fix 0.5: 0.6776) | 34 s
+[2026-12-13 06:02:06]   s6_van_sd42 epoch 3: loss 0.1267 | val Macro-F1 0.7254 (fix 0.5: 0.6972) | 34 s
+[2026-12-13 06:02:40]   s6_van_sd42 epoch 4: loss 0.0855 | val Macro-F1 0.7212 (fix 0.5: 0.6897) | 34 s
+[2026-12-13 06:03:15]   s6_van_sd42 epoch 5: loss 0.0610 | val Macro-F1 0.7376 (fix 0.5: 0.7173) | 34 s
+[2026-12-13 06:03:49]   s6_van_sd42 epoch 6: loss 0.0453 | val Macro-F1 0.7345 (fix 0.5: 0.7210) | 34 s
+[2026-12-13 06:04:23]   s6_van_sd42 epoch 7: loss 0.0346 | val Macro-F1 0.7430 (fix 0.5: 0.7310) | 34 s
+[2026-12-13 06:04:58]   s6_van_sd42 epoch 8: loss 0.0264 | val Macro-F1 0.7303 (fix 0.5: 0.7095) | 34 s
+[2026-12-13 06:05:32]   s6_van_sd42 epoch 9: loss 0.0213 | val Macro-F1 0.7370 (fix 0.5: 0.7275) | 34 s
+[2026-12-13 06:05:32]   s6_van_sd42 early stopping di epoch 9
+[2026-12-13 06:06:01] SELESAI s6_van_sd42 | val 0.7430 | test Macro-F1 0.7238 | Hamming 0.0787 | INT8 0.7242 | 9 epoch | 339 s
+[2026-12-13 06:06:01]   proyeksi kasar: 6.3 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 06:06:01] MULAI lite_kd_sd42 | seed 42 | lr 0.0001 | alpha 0.5 | T 3.0
+[2026-12-13 06:07:17]   lite_kd_sd42 epoch 1: loss 3.1417 | val Macro-F1 0.5858 (fix 0.5: 0.5394) | 75 s
+[2026-12-13 06:08:32]   lite_kd_sd42 epoch 2: loss 2.6273 | val Macro-F1 0.6565 (fix 0.5: 0.6177) | 75 s
+[2026-12-13 06:09:48]   lite_kd_sd42 epoch 3: loss 2.4152 | val Macro-F1 0.6849 (fix 0.5: 0.6574) | 75 s
+[2026-12-13 06:11:03]   lite_kd_sd42 epoch 4: loss 2.2476 | val Macro-F1 0.7130 (fix 0.5: 0.6823) | 75 s
+[2026-12-13 06:12:18]   lite_kd_sd42 epoch 5: loss 2.1235 | val Macro-F1 0.7338 (fix 0.5: 0.7201) | 75 s
+[2026-12-13 06:13:33]   lite_kd_sd42 epoch 6: loss 2.0305 | val Macro-F1 0.7236 (fix 0.5: 0.7071) | 75 s
+[2026-12-13 06:14:49]   lite_kd_sd42 epoch 7: loss 1.9750 | val Macro-F1 0.7373 (fix 0.5: 0.7201) | 75 s
+[2026-12-13 06:16:04]   lite_kd_sd42 epoch 8: loss 1.9400 | val Macro-F1 0.7234 (fix 0.5: 0.7127) | 75 s
+[2026-12-13 06:17:19]   lite_kd_sd42 epoch 9: loss 1.9144 | val Macro-F1 0.7448 (fix 0.5: 0.7309) | 75 s
+[2026-12-13 06:18:34]   lite_kd_sd42 epoch 10: loss 1.9000 | val Macro-F1 0.7279 (fix 0.5: 0.7152) | 75 s
+[2026-12-13 06:19:50]   lite_kd_sd42 epoch 11: loss 1.8845 | val Macro-F1 0.7514 (fix 0.5: 0.7362) | 75 s
+[2026-12-13 06:21:05]   lite_kd_sd42 epoch 12: loss 1.8759 | val Macro-F1 0.7445 (fix 0.5: 0.7369) | 75 s
+[2026-12-13 06:22:20]   lite_kd_sd42 epoch 13: loss 1.8715 | val Macro-F1 0.7402 (fix 0.5: 0.7267) | 75 s
+[2026-12-13 06:22:20]   lite_kd_sd42 early stopping di epoch 13
+[2026-12-13 06:23:12] SELESAI lite_kd_sd42 | val 0.7514 | test Macro-F1 0.7338 | Hamming 0.0705 | INT8 0.7291 | 13 epoch | 1031 s
+[2026-12-13 06:23:12]   proyeksi kasar: 5.7 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 06:23:12] MULAI lite_van_sd42 | seed 42 | lr 0.0001 | alpha - | T -
+[2026-12-13 06:24:09]   lite_van_sd42 epoch 1: loss 0.8322 | val Macro-F1 0.5964 (fix 0.5: 0.4830) | 57 s
+[2026-12-13 06:25:06]   lite_van_sd42 epoch 2: loss 0.5443 | val Macro-F1 0.6692 (fix 0.5: 0.5416) | 57 s
+[2026-12-13 06:26:03]   lite_van_sd42 epoch 3: loss 0.4115 | val Macro-F1 0.7006 (fix 0.5: 0.6370) | 57 s
+[2026-12-13 06:27:00]   lite_van_sd42 epoch 4: loss 0.2878 | val Macro-F1 0.7018 (fix 0.5: 0.6350) | 57 s
+[2026-12-13 06:27:57]   lite_van_sd42 epoch 5: loss 0.2005 | val Macro-F1 0.7266 (fix 0.5: 0.6941) | 57 s
+[2026-12-13 06:28:54]   lite_van_sd42 epoch 6: loss 0.1402 | val Macro-F1 0.7435 (fix 0.5: 0.7259) | 57 s
+[2026-12-13 06:29:51]   lite_van_sd42 epoch 7: loss 0.0960 | val Macro-F1 0.7378 (fix 0.5: 0.7207) | 57 s
+[2026-12-13 06:30:48]   lite_van_sd42 epoch 8: loss 0.0701 | val Macro-F1 0.7298 (fix 0.5: 0.7241) | 57 s
+[2026-12-13 06:30:48]   lite_van_sd42 early stopping di epoch 8
+[2026-12-13 06:31:39] SELESAI lite_van_sd42 | val 0.7435 | test Macro-F1 0.7220 | Hamming 0.0828 | INT8 0.7124 | 8 epoch | 508 s
+[2026-12-13 06:31:39]   proyeksi kasar: 5.3 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 06:31:39] MULAI teacher_sd43 | seed 43 | lr 2e-05 | alpha - | T -
+[2026-12-13 06:32:44]   teacher_sd43 epoch 1: loss 0.8652 | val Macro-F1 0.6164 (fix 0.5: 0.4985) | 64 s
+[2026-12-13 06:33:49]   teacher_sd43 epoch 2: loss 0.5221 | val Macro-F1 0.6825 (fix 0.5: 0.6166) | 64 s
+[2026-12-13 06:34:53]   teacher_sd43 epoch 3: loss 0.3583 | val Macro-F1 0.7169 (fix 0.5: 0.6729) | 64 s
+[2026-12-13 06:35:57]   teacher_sd43 epoch 4: loss 0.2447 | val Macro-F1 0.7364 (fix 0.5: 0.6962) | 64 s
+[2026-12-13 06:37:01]   teacher_sd43 epoch 5: loss 0.1674 | val Macro-F1 0.7316 (fix 0.5: 0.7069) | 64 s
+[2026-12-13 06:38:05]   teacher_sd43 epoch 6: loss 0.1220 | val Macro-F1 0.7479 (fix 0.5: 0.7210) | 64 s
+[2026-12-13 06:39:10]   teacher_sd43 epoch 7: loss 0.0846 | val Macro-F1 0.7573 (fix 0.5: 0.7412) | 64 s
+[2026-12-13 06:40:14]   teacher_sd43 epoch 8: loss 0.0616 | val Macro-F1 0.7435 (fix 0.5: 0.7321) | 64 s
+[2026-12-13 06:41:18]   teacher_sd43 epoch 9: loss 0.0458 | val Macro-F1 0.7547 (fix 0.5: 0.7473) | 64 s
+[2026-12-13 06:41:18]   teacher_sd43 early stopping di epoch 9
+[2026-12-13 06:42:11] SELESAI teacher_sd43 | val 0.7573 | test Macro-F1 0.7438 | Hamming 0.0722 | INT8 0.7436 | 9 epoch | 632 s
+[2026-12-13 06:42:12] MULAI s6_kd_sd43 | seed 43 | lr 2e-05 | alpha 0.5 | T 2.0
+[2026-12-13 06:43:05]   s6_kd_sd43 epoch 1: loss 1.0863 | val Macro-F1 0.7194 (fix 0.5: 0.6793) | 52 s
+[2026-12-13 06:43:57]   s6_kd_sd43 epoch 2: loss 0.8924 | val Macro-F1 0.7260 (fix 0.5: 0.7101) | 52 s
+[2026-12-13 06:44:50]   s6_kd_sd43 epoch 3: loss 0.8170 | val Macro-F1 0.7322 (fix 0.5: 0.7075) | 52 s
+[2026-12-13 06:45:42]   s6_kd_sd43 epoch 4: loss 0.7719 | val Macro-F1 0.7456 (fix 0.5: 0.7154) | 52 s
+[2026-12-13 06:46:35]   s6_kd_sd43 epoch 5: loss 0.7478 | val Macro-F1 0.7357 (fix 0.5: 0.7172) | 52 s
+[2026-12-13 06:47:27]   s6_kd_sd43 epoch 6: loss 0.7350 | val Macro-F1 0.7362 (fix 0.5: 0.7186) | 52 s
+[2026-12-13 06:47:27]   s6_kd_sd43 early stopping di epoch 6
+[2026-12-13 06:47:56] SELESAI s6_kd_sd43 | val 0.7456 | test Macro-F1 0.7084 | Hamming 0.0830 | INT8 0.7076 | 6 epoch | 344 s
+[2026-12-13 06:47:56]   proyeksi kasar: 4.7 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 06:47:56] MULAI s6_van_sd43 | seed 43 | lr 2e-05 | alpha - | T -
+[2026-12-13 06:48:31]   s6_van_sd43 epoch 1: loss 0.4504 | val Macro-F1 0.7137 (fix 0.5: 0.6627) | 34 s
+[2026-12-13 06:49:05]   s6_van_sd43 epoch 2: loss 0.2340 | val Macro-F1 0.7208 (fix 0.5: 0.6915) | 34 s
+[2026-12-13 06:49:40]   s6_van_sd43 epoch 3: loss 0.1574 | val Macro-F1 0.7251 (fix 0.5: 0.7038) | 34 s
+[2026-12-13 06:50:15]   s6_van_sd43 epoch 4: loss 0.1051 | val Macro-F1 0.7372 (fix 0.5: 0.7037) | 34 s
+[2026-12-13 06:50:49]   s6_van_sd43 epoch 5: loss 0.0795 | val Macro-F1 0.7331 (fix 0.5: 0.7212) | 34 s
+[2026-12-13 06:51:23]   s6_van_sd43 epoch 6: loss 0.0588 | val Macro-F1 0.7293 (fix 0.5: 0.7164) | 34 s
+[2026-12-13 06:51:23]   s6_van_sd43 early stopping di epoch 6
+[2026-12-13 06:51:52] SELESAI s6_van_sd43 | val 0.7372 | test Macro-F1 0.7041 | Hamming 0.0818 | INT8 0.7049 | 6 epoch | 236 s
+[2026-12-13 06:51:52]   proyeksi kasar: 4.6 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 06:51:52] MULAI lite_kd_sd43 | seed 43 | lr 0.0001 | alpha 0.5 | T 3.0
+[2026-12-13 06:53:08]   lite_kd_sd43 epoch 1: loss 3.1849 | val Macro-F1 0.6014 (fix 0.5: 0.5367) | 75 s
+[2026-12-13 06:54:23]   lite_kd_sd43 epoch 2: loss 2.7650 | val Macro-F1 0.6382 (fix 0.5: 0.6254) | 75 s
+[2026-12-13 06:55:38]   lite_kd_sd43 epoch 3: loss 2.5963 | val Macro-F1 0.7127 (fix 0.5: 0.6774) | 75 s
+[2026-12-13 06:56:54]   lite_kd_sd43 epoch 4: loss 2.4638 | val Macro-F1 0.7084 (fix 0.5: 0.6788) | 75 s
+[2026-12-13 06:58:09]   lite_kd_sd43 epoch 5: loss 2.3854 | val Macro-F1 0.7118 (fix 0.5: 0.6861) | 75 s
+[2026-12-13 06:58:09]   lite_kd_sd43 early stopping di epoch 5
+[2026-12-13 06:59:01] SELESAI lite_kd_sd43 | val 0.7127 | test Macro-F1 0.6843 | Hamming 0.0869 | INT8 0.6826 | 5 epoch | 429 s
+[2026-12-13 06:59:01]   proyeksi kasar: 4.2 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 06:59:01] MULAI lite_van_sd43 | seed 43 | lr 0.0001 | alpha - | T -
+[2026-12-13 06:59:58]   lite_van_sd43 epoch 1: loss 0.8359 | val Macro-F1 0.6247 (fix 0.5: 0.5188) | 57 s
+[2026-12-13 07:00:55]   lite_van_sd43 epoch 2: loss 0.5282 | val Macro-F1 0.6921 (fix 0.5: 0.6467) | 57 s
+[2026-12-13 07:01:52]   lite_van_sd43 epoch 3: loss 0.3848 | val Macro-F1 0.7107 (fix 0.5: 0.6718) | 57 s
+[2026-12-13 07:02:49]   lite_van_sd43 epoch 4: loss 0.2716 | val Macro-F1 0.7305 (fix 0.5: 0.6890) | 57 s
+[2026-12-13 07:03:46]   lite_van_sd43 epoch 5: loss 0.1848 | val Macro-F1 0.7271 (fix 0.5: 0.7115) | 57 s
+[2026-12-13 07:04:43]   lite_van_sd43 epoch 6: loss 0.1392 | val Macro-F1 0.7327 (fix 0.5: 0.7083) | 57 s
+[2026-12-13 07:05:40]   lite_van_sd43 epoch 7: loss 0.0929 | val Macro-F1 0.7394 (fix 0.5: 0.7237) | 57 s
+[2026-12-13 07:06:37]   lite_van_sd43 epoch 8: loss 0.0685 | val Macro-F1 0.7394 (fix 0.5: 0.7268) | 57 s
+[2026-12-13 07:07:34]   lite_van_sd43 epoch 9: loss 0.0448 | val Macro-F1 0.7330 (fix 0.5: 0.7239) | 57 s
+[2026-12-13 07:08:32]   lite_van_sd43 epoch 10: loss 0.0339 | val Macro-F1 0.7371 (fix 0.5: 0.7259) | 58 s
+[2026-12-13 07:08:32]   lite_van_sd43 early stopping di epoch 10
+[2026-12-13 07:09:25] SELESAI lite_van_sd43 | val 0.7394 | test Macro-F1 0.7331 | Hamming 0.0770 | INT8 0.7319 | 10 epoch | 624 s
+[2026-12-13 07:09:25]   proyeksi kasar: 4.0 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 07:09:25] MULAI teacher_sd44 | seed 44 | lr 2e-05 | alpha - | T -
+[2026-12-13 07:10:30]   teacher_sd44 epoch 1: loss 0.8768 | val Macro-F1 0.6058 (fix 0.5: 0.5321) | 64 s
+[2026-12-13 07:11:35]   teacher_sd44 epoch 2: loss 0.5304 | val Macro-F1 0.6926 (fix 0.5: 0.6403) | 65 s
+[2026-12-13 07:12:39]   teacher_sd44 epoch 3: loss 0.3579 | val Macro-F1 0.7232 (fix 0.5: 0.6505) | 65 s
+[2026-12-13 07:13:44]   teacher_sd44 epoch 4: loss 0.2452 | val Macro-F1 0.7325 (fix 0.5: 0.6964) | 65 s
+[2026-12-13 07:14:49]   teacher_sd44 epoch 5: loss 0.1706 | val Macro-F1 0.7466 (fix 0.5: 0.7209) | 64 s
+[2026-12-13 07:15:54]   teacher_sd44 epoch 6: loss 0.1213 | val Macro-F1 0.7408 (fix 0.5: 0.7201) | 65 s
+[2026-12-13 07:16:58]   teacher_sd44 epoch 7: loss 0.0916 | val Macro-F1 0.7481 (fix 0.5: 0.7281) | 65 s
+[2026-12-13 07:18:03]   teacher_sd44 epoch 8: loss 0.0643 | val Macro-F1 0.7472 (fix 0.5: 0.7316) | 64 s
+[2026-12-13 07:19:07]   teacher_sd44 epoch 9: loss 0.0499 | val Macro-F1 0.7585 (fix 0.5: 0.7479) | 64 s
+[2026-12-13 07:20:11]   teacher_sd44 epoch 10: loss 0.0362 | val Macro-F1 0.7572 (fix 0.5: 0.7407) | 64 s
+[2026-12-13 07:21:15]   teacher_sd44 epoch 11: loss 0.0313 | val Macro-F1 0.7577 (fix 0.5: 0.7441) | 64 s
+[2026-12-13 07:21:15]   teacher_sd44 early stopping di epoch 11
+[2026-12-13 07:22:09] SELESAI teacher_sd44 | val 0.7585 | test Macro-F1 0.7439 | Hamming 0.0713 | INT8 0.7455 | 11 epoch | 764 s
+[2026-12-13 07:22:09] MULAI s6_kd_sd44 | seed 44 | lr 2e-05 | alpha 0.5 | T 2.0
+[2026-12-13 07:23:02]   s6_kd_sd44 epoch 1: loss 0.9850 | val Macro-F1 0.7360 (fix 0.5: 0.7028) | 52 s
+[2026-12-13 07:23:54]   s6_kd_sd44 epoch 2: loss 0.7827 | val Macro-F1 0.7336 (fix 0.5: 0.7189) | 52 s
+[2026-12-13 07:24:47]   s6_kd_sd44 epoch 3: loss 0.6970 | val Macro-F1 0.7310 (fix 0.5: 0.7177) | 52 s
+[2026-12-13 07:24:47]   s6_kd_sd44 early stopping di epoch 3
+[2026-12-13 07:25:15] SELESAI s6_kd_sd44 | val 0.7360 | test Macro-F1 0.7111 | Hamming 0.0814 | INT8 0.7075 | 3 epoch | 186 s
+[2026-12-13 07:25:15]   proyeksi kasar: 3.4 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 07:25:15] MULAI s6_van_sd44 | seed 44 | lr 2e-05 | alpha - | T -
+[2026-12-13 07:25:50]   s6_van_sd44 epoch 1: loss 0.4283 | val Macro-F1 0.7291 (fix 0.5: 0.6850) | 34 s
+[2026-12-13 07:26:25]   s6_van_sd44 epoch 2: loss 0.2122 | val Macro-F1 0.7349 (fix 0.5: 0.7012) | 34 s
+[2026-12-13 07:26:59]   s6_van_sd44 epoch 3: loss 0.1361 | val Macro-F1 0.7265 (fix 0.5: 0.7050) | 34 s
+[2026-12-13 07:27:34]   s6_van_sd44 epoch 4: loss 0.0918 | val Macro-F1 0.7435 (fix 0.5: 0.7102) | 34 s
+[2026-12-13 07:28:08]   s6_van_sd44 epoch 5: loss 0.0656 | val Macro-F1 0.7334 (fix 0.5: 0.7160) | 34 s
+[2026-12-13 07:28:42]   s6_van_sd44 epoch 6: loss 0.0499 | val Macro-F1 0.7363 (fix 0.5: 0.7139) | 34 s
+[2026-12-13 07:28:42]   s6_van_sd44 early stopping di epoch 6
+[2026-12-13 07:29:11] SELESAI s6_van_sd44 | val 0.7435 | test Macro-F1 0.7069 | Hamming 0.0820 | INT8 0.7045 | 6 epoch | 236 s
+[2026-12-13 07:29:11]   proyeksi kasar: 3.3 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 07:29:11] MULAI lite_kd_sd44 | seed 44 | lr 0.0001 | alpha 0.5 | T 3.0
+[2026-12-13 07:30:27]   lite_kd_sd44 epoch 1: loss 3.1626 | val Macro-F1 0.5931 (fix 0.5: 0.5582) | 75 s
+[2026-12-13 07:31:42]   lite_kd_sd44 epoch 2: loss 2.6740 | val Macro-F1 0.6693 (fix 0.5: 0.6434) | 75 s
+[2026-12-13 07:32:58]   lite_kd_sd44 epoch 3: loss 2.4748 | val Macro-F1 0.6846 (fix 0.5: 0.6713) | 75 s
+[2026-12-13 07:34:13]   lite_kd_sd44 epoch 4: loss 2.3302 | val Macro-F1 0.7165 (fix 0.5: 0.6971) | 75 s
+[2026-12-13 07:35:28]   lite_kd_sd44 epoch 5: loss 2.2166 | val Macro-F1 0.7174 (fix 0.5: 0.6865) | 75 s
+[2026-12-13 07:36:43]   lite_kd_sd44 epoch 6: loss 2.1454 | val Macro-F1 0.7268 (fix 0.5: 0.7101) | 75 s
+[2026-12-13 07:37:59]   lite_kd_sd44 epoch 7: loss 2.1081 | val Macro-F1 0.7277 (fix 0.5: 0.7138) | 75 s
+[2026-12-13 07:39:14]   lite_kd_sd44 epoch 8: loss 2.0822 | val Macro-F1 0.7287 (fix 0.5: 0.7072) | 75 s
+[2026-12-13 07:40:29]   lite_kd_sd44 epoch 9: loss 2.0623 | val Macro-F1 0.7312 (fix 0.5: 0.7184) | 75 s
+[2026-12-13 07:41:44]   lite_kd_sd44 epoch 10: loss 2.0467 | val Macro-F1 0.7283 (fix 0.5: 0.7115) | 75 s
+[2026-12-13 07:43:00]   lite_kd_sd44 epoch 11: loss 2.0328 | val Macro-F1 0.7354 (fix 0.5: 0.7189) | 75 s
+[2026-12-13 07:44:15]   lite_kd_sd44 epoch 12: loss 2.0263 | val Macro-F1 0.7386 (fix 0.5: 0.7229) | 75 s
+[2026-12-13 07:45:30]   lite_kd_sd44 epoch 13: loss 2.0228 | val Macro-F1 0.7483 (fix 0.5: 0.7290) | 75 s
+[2026-12-13 07:46:45]   lite_kd_sd44 epoch 14: loss 2.0199 | val Macro-F1 0.7403 (fix 0.5: 0.7269) | 75 s
+[2026-12-13 07:48:01]   lite_kd_sd44 epoch 15: loss 2.0184 | val Macro-F1 0.7452 (fix 0.5: 0.7318) | 75 s
+[2026-12-13 07:48:01]   lite_kd_sd44 early stopping di epoch 15
+[2026-12-13 07:48:52] SELESAI lite_kd_sd44 | val 0.7483 | test Macro-F1 0.7465 | Hamming 0.0672 | INT8 0.7415 | 15 epoch | 1181 s
+[2026-12-13 07:48:52]   proyeksi kasar: 2.9 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 07:48:52] MULAI lite_van_sd44 | seed 44 | lr 0.0001 | alpha - | T -
+[2026-12-13 07:49:50]   lite_van_sd44 epoch 1: loss 0.8374 | val Macro-F1 0.5931 (fix 0.5: 0.5126) | 57 s
+[2026-12-13 07:50:47]   lite_van_sd44 epoch 2: loss 0.6070 | val Macro-F1 0.6264 (fix 0.5: 0.5756) | 57 s
+[2026-12-13 07:51:44]   lite_van_sd44 epoch 3: loss 0.4765 | val Macro-F1 0.6682 (fix 0.5: 0.6127) | 57 s
+[2026-12-13 07:52:41]   lite_van_sd44 epoch 4: loss 0.3466 | val Macro-F1 0.7091 (fix 0.5: 0.6779) | 57 s
+[2026-12-13 07:53:38]   lite_van_sd44 epoch 5: loss 0.2514 | val Macro-F1 0.7166 (fix 0.5: 0.7012) | 57 s
+[2026-12-13 07:54:35]   lite_van_sd44 epoch 6: loss 0.1809 | val Macro-F1 0.7221 (fix 0.5: 0.7114) | 57 s
+[2026-12-13 07:55:32]   lite_van_sd44 epoch 7: loss 0.1329 | val Macro-F1 0.7363 (fix 0.5: 0.7161) | 57 s
+[2026-12-13 07:56:29]   lite_van_sd44 epoch 8: loss 0.0988 | val Macro-F1 0.7341 (fix 0.5: 0.7194) | 57 s
+[2026-12-13 07:57:26]   lite_van_sd44 epoch 9: loss 0.0706 | val Macro-F1 0.7326 (fix 0.5: 0.7108) | 57 s
+[2026-12-13 07:57:26]   lite_van_sd44 early stopping di epoch 9
+[2026-12-13 07:58:18] SELESAI lite_van_sd44 | val 0.7363 | test Macro-F1 0.7134 | Hamming 0.0812 | INT8 0.7149 | 9 epoch | 565 s
+[2026-12-13 07:58:18]   proyeksi kasar: 2.6 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 07:58:18] MULAI teacher_sd45 | seed 45 | lr 2e-05 | alpha - | T -
+[2026-12-13 07:59:23]   teacher_sd45 epoch 1: loss 0.8642 | val Macro-F1 0.6132 (fix 0.5: 0.5633) | 64 s
+[2026-12-13 08:00:27]   teacher_sd45 epoch 2: loss 0.5287 | val Macro-F1 0.6903 (fix 0.5: 0.6226) | 64 s
+[2026-12-13 08:01:31]   teacher_sd45 epoch 3: loss 0.3565 | val Macro-F1 0.7113 (fix 0.5: 0.6527) | 64 s
+[2026-12-13 08:02:35]   teacher_sd45 epoch 4: loss 0.2411 | val Macro-F1 0.7235 (fix 0.5: 0.6849) | 64 s
+[2026-12-13 08:03:40]   teacher_sd45 epoch 5: loss 0.1623 | val Macro-F1 0.7402 (fix 0.5: 0.7139) | 64 s
+[2026-12-13 08:04:44]   teacher_sd45 epoch 6: loss 0.1152 | val Macro-F1 0.7350 (fix 0.5: 0.7161) | 64 s
+[2026-12-13 08:05:48]   teacher_sd45 epoch 7: loss 0.0887 | val Macro-F1 0.7512 (fix 0.5: 0.7330) | 64 s
+[2026-12-13 08:06:52]   teacher_sd45 epoch 8: loss 0.0619 | val Macro-F1 0.7316 (fix 0.5: 0.7199) | 64 s
+[2026-12-13 08:07:56]   teacher_sd45 epoch 9: loss 0.0482 | val Macro-F1 0.7422 (fix 0.5: 0.7245) | 64 s
+[2026-12-13 08:07:56]   teacher_sd45 early stopping di epoch 9
+[2026-12-13 08:08:50] SELESAI teacher_sd45 | val 0.7512 | test Macro-F1 0.7320 | Hamming 0.0734 | INT8 0.7320 | 9 epoch | 632 s
+[2026-12-13 08:08:50] MULAI s6_kd_sd45 | seed 45 | lr 2e-05 | alpha 0.5 | T 2.0
+[2026-12-13 08:09:43]   s6_kd_sd45 epoch 1: loss 1.0566 | val Macro-F1 0.7255 (fix 0.5: 0.6988) | 52 s
+[2026-12-13 08:10:35]   s6_kd_sd45 epoch 2: loss 0.8796 | val Macro-F1 0.7351 (fix 0.5: 0.7034) | 52 s
+[2026-12-13 08:11:28]   s6_kd_sd45 epoch 3: loss 0.8016 | val Macro-F1 0.7401 (fix 0.5: 0.7104) | 52 s
+[2026-12-13 08:12:20]   s6_kd_sd45 epoch 4: loss 0.7608 | val Macro-F1 0.7354 (fix 0.5: 0.7174) | 52 s
+[2026-12-13 08:13:13]   s6_kd_sd45 epoch 5: loss 0.7386 | val Macro-F1 0.7344 (fix 0.5: 0.7248) | 53 s
+[2026-12-13 08:13:13]   s6_kd_sd45 early stopping di epoch 5
+[2026-12-13 08:13:41] SELESAI s6_kd_sd45 | val 0.7401 | test Macro-F1 0.7174 | Hamming 0.0824 | INT8 0.7141 | 5 epoch | 292 s
+[2026-12-13 08:13:42]   proyeksi kasar: 2.1 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 08:13:42] MULAI s6_van_sd45 | seed 45 | lr 2e-05 | alpha - | T -
+[2026-12-13 08:14:17]   s6_van_sd45 epoch 1: loss 0.4107 | val Macro-F1 0.7219 (fix 0.5: 0.6895) | 34 s
+[2026-12-13 08:14:51]   s6_van_sd45 epoch 2: loss 0.2291 | val Macro-F1 0.7305 (fix 0.5: 0.6949) | 34 s
+[2026-12-13 08:15:26]   s6_van_sd45 epoch 3: loss 0.1496 | val Macro-F1 0.7319 (fix 0.5: 0.7013) | 34 s
+[2026-12-13 08:16:00]   s6_van_sd45 epoch 4: loss 0.1053 | val Macro-F1 0.7313 (fix 0.5: 0.7145) | 34 s
+[2026-12-13 08:16:35]   s6_van_sd45 epoch 5: loss 0.0756 | val Macro-F1 0.7359 (fix 0.5: 0.7231) | 34 s
+[2026-12-13 08:17:09]   s6_van_sd45 epoch 6: loss 0.0570 | val Macro-F1 0.7360 (fix 0.5: 0.7243) | 34 s
+[2026-12-13 08:17:44]   s6_van_sd45 epoch 7: loss 0.0430 | val Macro-F1 0.7390 (fix 0.5: 0.7273) | 34 s
+[2026-12-13 08:18:18]   s6_van_sd45 epoch 8: loss 0.0335 | val Macro-F1 0.7345 (fix 0.5: 0.7254) | 34 s
+[2026-12-13 08:18:52]   s6_van_sd45 epoch 9: loss 0.0255 | val Macro-F1 0.7383 (fix 0.5: 0.7251) | 34 s
+[2026-12-13 08:18:52]   s6_van_sd45 early stopping di epoch 9
+[2026-12-13 08:19:21] SELESAI s6_van_sd45 | val 0.7390 | test Macro-F1 0.7156 | Hamming 0.0815 | INT8 0.7198 | 9 epoch | 340 s
+[2026-12-13 08:19:21]   proyeksi kasar: 1.9 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 08:19:21] MULAI lite_kd_sd45 | seed 45 | lr 0.0001 | alpha 0.5 | T 3.0
+[2026-12-13 08:20:37]   lite_kd_sd45 epoch 1: loss 3.2493 | val Macro-F1 0.4541 (fix 0.5: 0.3003) | 75 s
+[2026-12-13 08:21:52]   lite_kd_sd45 epoch 2: loss 2.8779 | val Macro-F1 0.6449 (fix 0.5: 0.5802) | 75 s
+[2026-12-13 08:23:08]   lite_kd_sd45 epoch 3: loss 2.6708 | val Macro-F1 0.6745 (fix 0.5: 0.6583) | 75 s
+[2026-12-13 08:24:23]   lite_kd_sd45 epoch 4: loss 2.5268 | val Macro-F1 0.6931 (fix 0.5: 0.6523) | 75 s
+[2026-12-13 08:25:38]   lite_kd_sd45 epoch 5: loss 2.4205 | val Macro-F1 0.6992 (fix 0.5: 0.6757) | 75 s
+[2026-12-13 08:26:53]   lite_kd_sd45 epoch 6: loss 2.3592 | val Macro-F1 0.7191 (fix 0.5: 0.7110) | 75 s
+[2026-12-13 08:28:09]   lite_kd_sd45 epoch 7: loss 2.3121 | val Macro-F1 0.7258 (fix 0.5: 0.7078) | 75 s
+[2026-12-13 08:29:24]   lite_kd_sd45 epoch 8: loss 2.2759 | val Macro-F1 0.7283 (fix 0.5: 0.7207) | 75 s
+[2026-12-13 08:30:39]   lite_kd_sd45 epoch 9: loss 2.2571 | val Macro-F1 0.7297 (fix 0.5: 0.7244) | 75 s
+[2026-12-13 08:31:54]   lite_kd_sd45 epoch 10: loss 2.2420 | val Macro-F1 0.7357 (fix 0.5: 0.7245) | 75 s
+[2026-12-13 08:33:10]   lite_kd_sd45 epoch 11: loss 2.2310 | val Macro-F1 0.7368 (fix 0.5: 0.7273) | 75 s
+[2026-12-13 08:34:25]   lite_kd_sd45 epoch 12: loss 2.2231 | val Macro-F1 0.7416 (fix 0.5: 0.7304) | 75 s
+[2026-12-13 08:35:40]   lite_kd_sd45 epoch 13: loss 2.2171 | val Macro-F1 0.7416 (fix 0.5: 0.7284) | 75 s
+[2026-12-13 08:36:56]   lite_kd_sd45 epoch 14: loss 2.2149 | val Macro-F1 0.7452 (fix 0.5: 0.7305) | 76 s
+[2026-12-13 08:38:14]   lite_kd_sd45 epoch 15: loss 2.2120 | val Macro-F1 0.7388 (fix 0.5: 0.7257) | 78 s
+[2026-12-13 08:39:31]   lite_kd_sd45 epoch 16: loss 2.2103 | val Macro-F1 0.7414 (fix 0.5: 0.7263) | 78 s
+[2026-12-13 08:39:31]   lite_kd_sd45 early stopping di epoch 16
+[2026-12-13 08:40:24] SELESAI lite_kd_sd45 | val 0.7452 | test Macro-F1 0.7384 | Hamming 0.0756 | INT8 0.7292 | 16 epoch | 1263 s
+[2026-12-13 08:40:24]   proyeksi kasar: 1.6 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 08:40:24] MULAI lite_van_sd45 | seed 45 | lr 0.0001 | alpha - | T -
+[2026-12-13 08:41:24]   lite_van_sd45 epoch 1: loss 0.8392 | val Macro-F1 0.6194 (fix 0.5: 0.5819) | 59 s
+[2026-12-13 08:42:23]   lite_van_sd45 epoch 2: loss 0.5262 | val Macro-F1 0.6878 (fix 0.5: 0.6204) | 59 s
+[2026-12-13 08:43:22]   lite_van_sd45 epoch 3: loss 0.3941 | val Macro-F1 0.7038 (fix 0.5: 0.6507) | 59 s
+[2026-12-13 08:44:20]   lite_van_sd45 epoch 4: loss 0.2765 | val Macro-F1 0.7293 (fix 0.5: 0.6990) | 59 s
+[2026-12-13 08:45:19]   lite_van_sd45 epoch 5: loss 0.1944 | val Macro-F1 0.7226 (fix 0.5: 0.7000) | 59 s
+[2026-12-13 08:46:18]   lite_van_sd45 epoch 6: loss 0.1333 | val Macro-F1 0.7203 (fix 0.5: 0.7067) | 59 s
+[2026-12-13 08:46:18]   lite_van_sd45 early stopping di epoch 6
+[2026-12-13 08:47:12] SELESAI lite_van_sd45 | val 0.7293 | test Macro-F1 0.7138 | Hamming 0.0833 | INT8 0.7015 | 6 epoch | 407 s
+[2026-12-13 08:47:12]   proyeksi kasar: 1.3 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 08:47:12] MULAI teacher_sd46 | seed 46 | lr 2e-05 | alpha - | T -
+[2026-12-13 08:48:19]   teacher_sd46 epoch 1: loss 0.8696 | val Macro-F1 0.6218 (fix 0.5: 0.5209) | 66 s
+[2026-12-13 08:49:25]   teacher_sd46 epoch 2: loss 0.5160 | val Macro-F1 0.7048 (fix 0.5: 0.6330) | 66 s
+[2026-12-13 08:50:31]   teacher_sd46 epoch 3: loss 0.3495 | val Macro-F1 0.7257 (fix 0.5: 0.6567) | 65 s
+[2026-12-13 08:51:37]   teacher_sd46 epoch 4: loss 0.2414 | val Macro-F1 0.7419 (fix 0.5: 0.7055) | 66 s
+[2026-12-13 08:52:44]   teacher_sd46 epoch 5: loss 0.1659 | val Macro-F1 0.7342 (fix 0.5: 0.7168) | 66 s
+[2026-12-13 08:53:50]   teacher_sd46 epoch 6: loss 0.1163 | val Macro-F1 0.7365 (fix 0.5: 0.7130) | 66 s
+[2026-12-13 08:53:50]   teacher_sd46 early stopping di epoch 6
+[2026-12-13 08:54:45] SELESAI teacher_sd46 | val 0.7419 | test Macro-F1 0.7406 | Hamming 0.0744 | INT8 0.7431 | 6 epoch | 453 s
+[2026-12-13 08:54:45] MULAI s6_kd_sd46 | seed 46 | lr 2e-05 | alpha 0.5 | T 2.0
+[2026-12-13 08:55:40]   s6_kd_sd46 epoch 1: loss 1.2621 | val Macro-F1 0.7193 (fix 0.5: 0.6762) | 54 s
+[2026-12-13 08:56:34]   s6_kd_sd46 epoch 2: loss 1.1021 | val Macro-F1 0.7256 (fix 0.5: 0.7006) | 54 s
+[2026-12-13 08:57:27]   s6_kd_sd46 epoch 3: loss 1.0485 | val Macro-F1 0.7380 (fix 0.5: 0.6996) | 53 s
+[2026-12-13 08:58:20]   s6_kd_sd46 epoch 4: loss 1.0174 | val Macro-F1 0.7315 (fix 0.5: 0.6917) | 53 s
+[2026-12-13 08:59:13]   s6_kd_sd46 epoch 5: loss 0.9997 | val Macro-F1 0.7347 (fix 0.5: 0.7041) | 53 s
+[2026-12-13 08:59:13]   s6_kd_sd46 early stopping di epoch 5
+[2026-12-13 08:59:42] SELESAI s6_kd_sd46 | val 0.7380 | test Macro-F1 0.7141 | Hamming 0.0803 | INT8 0.7222 | 5 epoch | 296 s
+[2026-12-13 08:59:42]   proyeksi kasar: 0.8 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 08:59:42] MULAI s6_van_sd46 | seed 46 | lr 2e-05 | alpha - | T -
+[2026-12-13 09:00:17]   s6_van_sd46 epoch 1: loss 0.4856 | val Macro-F1 0.7224 (fix 0.5: 0.6630) | 35 s
+[2026-12-13 09:00:52]   s6_van_sd46 epoch 2: loss 0.2963 | val Macro-F1 0.7202 (fix 0.5: 0.6883) | 35 s
+[2026-12-13 09:01:26]   s6_van_sd46 epoch 3: loss 0.2124 | val Macro-F1 0.7323 (fix 0.5: 0.7029) | 35 s
+[2026-12-13 09:02:01]   s6_van_sd46 epoch 4: loss 0.1556 | val Macro-F1 0.7286 (fix 0.5: 0.6970) | 35 s
+[2026-12-13 09:02:36]   s6_van_sd46 epoch 5: loss 0.1129 | val Macro-F1 0.7346 (fix 0.5: 0.7116) | 35 s
+[2026-12-13 09:03:10]   s6_van_sd46 epoch 6: loss 0.0867 | val Macro-F1 0.7427 (fix 0.5: 0.7326) | 35 s
+[2026-12-13 09:03:45]   s6_van_sd46 epoch 7: loss 0.0646 | val Macro-F1 0.7377 (fix 0.5: 0.7230) | 34 s
+[2026-12-13 09:04:20]   s6_van_sd46 epoch 8: loss 0.0522 | val Macro-F1 0.7361 (fix 0.5: 0.7234) | 35 s
+[2026-12-13 09:04:20]   s6_van_sd46 early stopping di epoch 8
+[2026-12-13 09:04:48] SELESAI s6_van_sd46 | val 0.7427 | test Macro-F1 0.7037 | Hamming 0.0840 | INT8 0.7055 | 8 epoch | 307 s
+[2026-12-13 09:04:48]   proyeksi kasar: 0.6 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 09:04:48] MULAI lite_kd_sd46 | seed 46 | lr 0.0001 | alpha 0.5 | T 3.0
+[2026-12-13 09:06:05]   lite_kd_sd46 epoch 1: loss 3.2758 | val Macro-F1 0.5999 (fix 0.5: 0.5614) | 76 s
+[2026-12-13 09:07:20]   lite_kd_sd46 epoch 2: loss 2.9495 | val Macro-F1 0.6776 (fix 0.5: 0.5935) | 75 s
+[2026-12-13 09:08:36]   lite_kd_sd46 epoch 3: loss 2.8223 | val Macro-F1 0.7136 (fix 0.5: 0.6706) | 75 s
+[2026-12-13 09:09:51]   lite_kd_sd46 epoch 4: loss 2.7421 | val Macro-F1 0.7137 (fix 0.5: 0.6816) | 75 s
+[2026-12-13 09:11:06]   lite_kd_sd46 epoch 5: loss 2.6870 | val Macro-F1 0.7243 (fix 0.5: 0.7106) | 75 s
+[2026-12-13 09:12:21]   lite_kd_sd46 epoch 6: loss 2.6549 | val Macro-F1 0.7179 (fix 0.5: 0.6960) | 75 s
+[2026-12-13 09:13:36]   lite_kd_sd46 epoch 7: loss 2.6344 | val Macro-F1 0.7464 (fix 0.5: 0.7329) | 75 s
+[2026-12-13 09:14:52]   lite_kd_sd46 epoch 8: loss 2.6234 | val Macro-F1 0.7430 (fix 0.5: 0.7174) | 75 s
+[2026-12-13 09:16:07]   lite_kd_sd46 epoch 9: loss 2.6126 | val Macro-F1 0.7455 (fix 0.5: 0.7313) | 75 s
+[2026-12-13 09:16:07]   lite_kd_sd46 early stopping di epoch 9
+[2026-12-13 09:16:58] SELESAI lite_kd_sd46 | val 0.7464 | test Macro-F1 0.7382 | Hamming 0.0777 | INT8 0.7377 | 9 epoch | 730 s
+[2026-12-13 09:16:58]   proyeksi kasar: 0.3 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 09:16:58] MULAI lite_van_sd46 | seed 46 | lr 0.0001 | alpha - | T -
+[2026-12-13 09:17:56]   lite_van_sd46 epoch 1: loss 0.8504 | val Macro-F1 0.5992 (fix 0.5: 0.5481) | 57 s
+[2026-12-13 09:18:53]   lite_van_sd46 epoch 2: loss 0.5404 | val Macro-F1 0.6759 (fix 0.5: 0.6002) | 57 s
+[2026-12-13 09:19:50]   lite_van_sd46 epoch 3: loss 0.3939 | val Macro-F1 0.7093 (fix 0.5: 0.6674) | 57 s
+[2026-12-13 09:20:47]   lite_van_sd46 epoch 4: loss 0.2834 | val Macro-F1 0.6955 (fix 0.5: 0.6711) | 57 s
+[2026-12-13 09:21:44]   lite_van_sd46 epoch 5: loss 0.1952 | val Macro-F1 0.7194 (fix 0.5: 0.6963) | 57 s
+[2026-12-13 09:22:41]   lite_van_sd46 epoch 6: loss 0.1373 | val Macro-F1 0.7321 (fix 0.5: 0.7169) | 57 s
+[2026-12-13 09:23:38]   lite_van_sd46 epoch 7: loss 0.0922 | val Macro-F1 0.7250 (fix 0.5: 0.7088) | 57 s
+[2026-12-13 09:24:35]   lite_van_sd46 epoch 8: loss 0.0666 | val Macro-F1 0.7312 (fix 0.5: 0.7111) | 57 s
+[2026-12-13 09:24:35]   lite_van_sd46 early stopping di epoch 8
+[2026-12-13 09:25:27] SELESAI lite_van_sd46 | val 0.7321 | test Macro-F1 0.7324 | Hamming 0.0751 | INT8 0.7351 | 8 epoch | 508 s
+[2026-12-13 09:25:27]   proyeksi kasar: 0.0 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)
+[2026-12-13 09:25:27] bobot teacher seed 43 dihapus (semua student-nya selesai)
+[2026-12-13 09:25:27] bobot teacher seed 44 dihapus (semua student-nya selesai)
+[2026-12-13 09:25:27] bobot teacher seed 45 dihapus (semua student-nya selesai)
+[2026-12-13 09:25:27] bobot teacher seed 46 dihapus (semua student-nya selesai)
+[2026-12-13 09:25:27] SEMUA RUN TERPILIH SELESAI dalam 227.0 menit
+[2026-12-13 09:25:27] proyeksi kasar: 0.0 jam (kasus terburuk 16 epoch/run; early stopping biasanya memotong sebagian)

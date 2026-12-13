@@ -1,0 +1,43 @@
+# jam:menit:detik; capX = frekuensi maksimum yang diizinkan cpuX (kHz); t_* = suhu (0,1 C); appcs = cpuset aplikasi; busy = % sibuk tiap core cpu0..cpu7 selama 1 detik
+# kunci layar sebelum run: isKeyguardShowing=false
+# mulai run 7 diagnostik
+10:00:08 batt=352 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=48200 t_cpu17=61400 topapp=0-7 appcs= busy=,9,8,8,10,23,24,26,39
+10:00:12 batt=352 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=61400 t_cpu17=77200 topapp=0-7 appcs=/top-app busy=,11,2,3,2,107,107,108,107
+10:00:15 batt=352 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=63300 t_cpu17=79500 topapp=0-7 appcs=/top-app busy=,19,6,3,5,111,111,111,110
+10:00:19 batt=352 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67200 t_cpu17=78000 topapp=0-7 appcs=/top-app busy=,10,3,0,5,107,108,107,107
+10:00:22 batt=352 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68700 t_cpu17=79500 topapp=0-7 appcs=/top-app busy=,5,6,2,0,112,109,111,109
+10:00:25 batt=352 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=66000 t_cpu17=76800 topapp=0-7 appcs=/top-app busy=,9,0,0,0,110,112,112,115
+10:00:29 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=65600 t_cpu17=75300 topapp=0-7 appcs=/top-app busy=,18,6,4,6,115,113,109,110
+10:00:32 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=66800 t_cpu17=78000 topapp=0-7 appcs=/top-app busy=,4,10,0,1,112,113,115,113
+10:00:36 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67200 t_cpu17=79900 topapp=0-7 appcs=/top-app busy=,9,10,1,5,112,111,112,113
+10:00:39 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67500 t_cpu17=79100 topapp=0-7 appcs=/top-app busy=,13,2,3,5,111,112,113,111
+10:00:43 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67900 t_cpu17=79100 topapp=0-7 appcs=/top-app busy=,12,3,3,3,109,111,110,110
+10:00:46 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67900 t_cpu17=78400 topapp=0-7 appcs=/top-app busy=,8,1,0,0,111,112,113,112
+10:00:50 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67500 t_cpu17=80300 topapp=0-7 appcs=/top-app busy=,16,2,0,0,113,114,113,114
+10:00:54 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67900 t_cpu17=79900 topapp=0-7 appcs=/top-app busy=,3,5,2,0,111,111,114,113
+10:00:57 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=69900 t_cpu17=79100 topapp=0-7 appcs=/top-app busy=,12,3,0,0,112,110,110,110
+10:01:01 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68300 t_cpu17=78700 topapp=0-7 appcs=/top-app busy=,9,3,0,1,108,109,108,108
+10:01:04 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67500 t_cpu17=78000 topapp=0-7 appcs=/top-app busy=,15,2,3,3,114,113,111,112
+10:01:07 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67900 t_cpu17=79500 topapp=0-7 appcs=/top-app busy=,9,1,1,0,105,105,107,108
+10:01:11 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68300 t_cpu17=77600 topapp=0-7 appcs=/top-app busy=,11,3,0,1,112,111,112,113
+10:01:14 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67200 t_cpu17=78700 topapp=0-7 appcs=/top-app busy=,7,1,3,2,44,49,46,114
+10:01:18 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68300 t_cpu17=78700 topapp=0-7 appcs=/top-app busy=,6,3,0,0,111,113,114,113
+10:01:21 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=69500 t_cpu17=76400 topapp=0-7 appcs=/top-app busy=,16,3,2,0,111,109,108,108
+10:01:25 batt=357 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68700 t_cpu17=80700 topapp=0-7 appcs=/top-app busy=,14,0,0,0,114,115,115,113
+10:01:29 batt=362 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68700 t_cpu17=78700 topapp=0-7 appcs=/top-app busy=,11,8,2,4,112,112,111,112
+10:01:32 batt=362 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68700 t_cpu17=79900 topapp=0-7 appcs=/top-app busy=,12,1,1,1,111,111,108,109
+10:01:36 batt=362 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68700 t_cpu17=79100 topapp=0-7 appcs=/top-app busy=,9,2,0,0,111,109,110,111
+10:01:39 batt=362 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68700 t_cpu17=81100 topapp=0-7 appcs=/top-app busy=,3,6,1,0,111,110,110,111
+10:01:43 batt=362 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=69500 t_cpu17=79900 topapp=0-7 appcs=/top-app busy=,10,0,1,0,112,113,114,115
+10:01:46 batt=362 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=67900 t_cpu17=81800 topapp=0-7 appcs=/top-app busy=,10,1,2,1,99,98,96,105
+10:01:50 batt=362 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68300 t_cpu17=78700 topapp=0-7 appcs=/top-app busy=,8,0,2,1,110,110,113,112
+10:01:53 batt=365 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68300 t_cpu17=78700 topapp=0-7 appcs=/top-app busy=,5,7,1,1,110,110,112,111
+10:01:57 batt=365 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=68700 t_cpu17=78700 topapp=0-7 appcs=/top-app busy=,9,0,0,1,109,109,111,110
+10:02:00 batt=365 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=58300 t_cpu17=59800 topapp=0-7 appcs=/top-app busy=,1,0,1,1,5,2,5,6
+# run 7 selesai; pencatatan lanjutan
+10:02:03 batt=365 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=52900 t_cpu17=53600 topapp=0-7 appcs=/top-app busy=,1,0,0,1,5,3,3,0
+10:02:13 batt=367 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=47800 t_cpu17=48200 topapp=0-7 appcs=/top-app busy=,1,4,2,2,4,3,0,2
+10:02:22 batt=367 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=45500 t_cpu17=47500 topapp=0-7 appcs=/top-app busy=,1,1,1,0,3,4,3,4
+10:02:32 batt=367 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=43600 t_cpu17=44800 topapp=0-7 appcs=/top-app busy=,0,1,2,2,1,1,4,6
+10:02:41 batt=367 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=42400 t_cpu17=44000 topapp=0-7 appcs=/top-app busy=,6,0,1,4,2,3,3,4
+10:02:51 batt=367 cap0=1785600 cap4=2419200 cap7=2841600 t_cpu03=42000 t_cpu17=45500 topapp=0-7 appcs=/top-app busy=,2,1,0,2,3,3,4,12

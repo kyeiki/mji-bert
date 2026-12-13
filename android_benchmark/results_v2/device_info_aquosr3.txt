@@ -1,0 +1,54 @@
+Sharp Aquos R3 (SHV44, varian docomo NAX_jp_kdi), dibaca lewat adb 13 Des 2026
+ro.product.manufacturer = SHARP
+ro.product.model = SHV44
+ro.product.device = NAX
+ro.product.name = NAX_jp_kdi
+ro.board.platform = msmnile
+ro.product.cpu.abi = arm64-v8a
+ro.build.version.release = 11
+ro.build.version.sdk = 30
+ro.build.display.id = 03.00.03
+ro.build.version.security_patch = 2021-05-01
+--- frekuensi maks per CPU (kHz) dan governor
+cpu0 1785600 schedutil
+cpu1 1785600 schedutil
+cpu2 1785600 schedutil
+cpu3 1785600 schedutil
+cpu4 2419200 schedutil
+cpu5 2419200 schedutil
+cpu6 2419200 schedutil
+cpu7 2841600 schedutil
+--- /proc/meminfo
+MemTotal:        5624408 kB
+MemFree:          103396 kB
+MemAvailable:    2430672 kB
+--- baterai saat mulai
+  AC powered: true
+  USB powered: false
+  status: 2
+  level: 64
+  temperature: 345
+--- pengaturan awal: airplane_mode_on / stay_on_while_plugged_in / screen_off_timeout / low_power
+airplane_mode_on = 0 (mode pesawat tidak diaktifkan selama sesi)
+stay_on_while_plugged_in = 0 (awal); disetel 7 saat benchmark agar layar tetap menyala, dikembalikan ke 0 setelah selesai
+screen_off_timeout = 30000
+low_power = 0
+--- resolusi layar
+Physical size: 1440x3120
+--- kondisi sesi: layar menyala, mengisi daya lewat USB (baterai 63-64% saat mulai, suhu 34,5-37,0 C), mode pesawat mati, hemat daya mati, governor schedutil; 5 run terpisah (force-stop -> buka), jeda 60 detik, tiap run 10 warm-up + 100 iterasi
+--- run tambahan (diagnostik, 13 Des 2026)
+run 6 (09:50-09:56): TIDAK SAH. Layar sudah mati setelah run 5; saat dibangunkan, kunci layar dengan screensaver tetap tampil di atas aplikasi, sehingga aplikasi berjalan di latar belakang dan semua model 3,3-3,9x lebih lambat (student6 FP32 500 ms, teacher FP32 1001 ms). Sensor: results_v2/aquosr3_run6_sensors.txt.
+run 7 (10:00-10:02, setelah +-9 menit pendinginan): SAH, aplikasi di latar depan. Semua model kembali ke nilai cepat (teacher FP32 288 ms, INT8 103 ms). Selama run: batas frekuensi CPU tetap di maksimum (cpu7 2.841.600 kHz, cpu4-6 2.419.200 kHz), cpuset aplikasi top-app (core 0-7), empat thread penuh di empat core besar (cpu4-7), zona termal core besar 76-82 C, zona core kecil 63-70 C, baterai 35,2-36,7 C. Sensor: results_v2/aquosr3_run7_sensors.txt.
+pemeriksaan 09:48:51 (setelah run 5, sebelum pendinginan): batas frekuensi diturunkan menjadi cpu7 2.016.000 kHz (maksimum 2.841.600), cpu4-6 1.804.800 (2.419.200), cpu0-3 1.478.400 (1.785.600); baterai 38,7 C. Batas kembali normal pada 09:50:05.
+kesimpulan: teacher melambat +-1,9x di run 3-5 karena mitigasi termal dari panas yang menumpuk pada lima run beruntun dengan jeda 60 detik; empat model lain hanya bergeser 2-5%. Baris yang terganggu dikeluarkan dari ringkasan lewat results_v2/exclusions.csv.
+setelah sesi: stay_on_while_plugged_in dikembalikan ke 0, mode pesawat tetap mati, aplikasi dihentikan.
+--- seri kedua: protokol pendinginan (13 Des 2026 10:16-10:47), run 8-12, INI YANG DIPAKAI DI TABEL
+5 run, jeda >= 5 menit antar run, tiap run dimulai setelah batas frekuensi CPU kembali ke maksimum perangkat keras; kunci layar diperiksa tidak tampil sebelum tiap run. Sensor: results_v2/aquosr3_cooled_sensors.txt. Baterai 65% sepanjang sesi (suhu 32,0-36,0 C); zona termal core besar maksimum 80,7 C, core kecil 71,8 C. Batas frekuensi di maksimum pada 146 dari 148 sampel (dua sampel awal run 10: penurunan sesaat pada satu cluster, tanpa efek pada hasil).
+median tiap run (ms) run 8/9/10/11/12: student6 FP32 124/125/126/127/127; student6 INT8 47/48/48/48/49; ultra-light FP32 267/273/274/272/274; ultra-light INT8 98/99/98/100/98; teacher FP32 275/281/281/283/283; teacher INT8 101/102/103/101/103.
+setelah seri kedua: stay_on_while_plugged_in kembali ke 0, aplikasi dihentikan.
+--- uji PSS sendirian (13 Des 2026 12:28-12:36)
+tiap model dijalankan sendirian (model lain disembunyikan sementara dengan akhiran .off, lalu dikembalikan; jumlah berkas di folder diperiksa kembali 12), jeda 45 detik, urutan run 1-6 = urutan abjad nama model. Tujuan: memeriksa apakah PSS dari run berurutan memuat sisa memori model sebelumnya (hal itu terjadi di POCO F6). HP mengisi daya lewat adaptor AC (baterai 58%), mode pesawat mati; layar dijaga menyala dengan stay_on_while_plugged_in = 7 selama sesi dan dikembalikan ke 0 setelahnya. Batas frekuensi CPU di maksimum perangkat keras sepanjang sesi kecuali satu sampel saat teacher FP32 (cpu7 1,92 GHz); baterai 33,2-35,5 C.
+PSS sendirian (MB): student6 FP32 555,6; student6 INT8 183,2; ultra-light FP32 434,1; ultra-light INT8 160,6; teacher FP32 891,6; teacher INT8 268,7.
+PSS berurutan dari run 8-12 (MB): 555,5; 187,2; 435,2; 164,0; 909,1; 278,3. Selisihnya 0-18 MB (0-4%), jadi di HP ini sisa memori model sebelumnya kecil dan tabel tetap memakai PSS dari run 8-12.
+median latensi saat dijalankan sendirian (ms): 129; 44; 265; 92; 271; 91 (tidak dipakai di tabel).
+berkas: results_v2/aquos_r3_solo/

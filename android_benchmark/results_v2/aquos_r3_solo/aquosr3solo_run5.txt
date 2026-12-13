@@ -1,0 +1,9 @@
+MJI Benchmark - on-device IndoBERT inference
+
+Device: SHV44 (Android 11)
+Model ditemukan: 1; seq=128, warmup=10, iterasi=100
+(memakai vocab khusus: teacher_fp32.onnx.vocab)
+---- teacher_fp32.onnx (498.1 MB) ----
+load_ms=1743
+RESULT|teacher_fp32.onnx|498.1|277.2|271.0|239.0|411.0|891.6|7.8
+==== SELESAI SEMUA MODEL ====

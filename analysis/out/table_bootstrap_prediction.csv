@@ -1,0 +1,25 @@
+contrast,planned,a,b,n_seeds,diff_point,ci95_lo,ci95_hi,p_boot
+"KD vs hard labels, 6-layer, teacher init.",True,s6_kd,s6_van,10,0.00667,0.00147,0.01191,0.0112
+"KD vs hard labels, 6-layer, generic init.",True,s6g_kd,s6g_van,5,-0.0004,-0.00663,0.00595,0.8844
+"teacher init. vs generic init., 6-layer KD",True,s6_kd,s6g_kd,5,-0.00061,-0.0114,0.01044,0.9184
+"teacher init. vs generic init., 6-layer hard labels",True,s6_van,s6g_van,5,-0.00226,-0.01487,0.01027,0.7262
+6-layer KD vs teacher,True,s6_kd,teacher,10,-0.02371,-0.03538,-0.01196,0.0
+6-layer hard labels vs teacher,True,s6_van,teacher,10,-0.03038,-0.04298,-0.01794,0.0
+"KD vs hard labels, ultra-light",True,lite_kd,lite_van,5,0.00286,-0.0079,0.01362,0.5964
+ultra-light KD vs 6-layer KD,True,lite_kd,s6_kd,5,0.02174,0.00606,0.03769,0.007
+ultra-light KD vs teacher,False,lite_kd,teacher,5,-0.00646,-0.02239,0.00939,0.4276
+ultra-light hard labels vs teacher,False,lite_van,teacher,5,-0.00932,-0.02473,0.00641,0.2428
+Teacher: IndoBERT-base (12 layers) vs TF-IDF + logistic regression,,teacher,tfidf_logreg,10,0.06221,0.03805,0.08717,0.0
+"Student 6-layer, teacher init., KD vs TF-IDF + logistic regression",,s6_kd,tfidf_logreg,10,0.0385,0.01503,0.06288,0.001
+"Student 6-layer, teacher init., hard labels only vs TF-IDF + logistic regression",,s6_van,tfidf_logreg,10,0.03182,0.00799,0.05647,0.0094
+"Student 6-layer, generic init., KD vs TF-IDF + logistic regression",,s6g_kd,tfidf_logreg,5,0.03238,0.00849,0.05677,0.0094
+"Student 6-layer, generic init., hard labels only vs TF-IDF + logistic regression",,s6g_van,tfidf_logreg,5,0.03277,0.00911,0.05658,0.0066
+"Student ultra-light, KD vs TF-IDF + logistic regression",,lite_kd,tfidf_logreg,5,0.0535,0.02927,0.07798,0.0
+"Student ultra-light, hard labels only vs TF-IDF + logistic regression",,lite_van,tfidf_logreg,5,0.05064,0.02719,0.07413,0.0
+Teacher: IndoBERT-base (12 layers) vs TF-IDF + linear SVM,,teacher,tfidf_svc,10,0.07552,0.05241,0.09922,0.0
+"Student 6-layer, teacher init., KD vs TF-IDF + linear SVM",,s6_kd,tfidf_svc,10,0.05181,0.02901,0.07521,0.0
+"Student 6-layer, teacher init., hard labels only vs TF-IDF + linear SVM",,s6_van,tfidf_svc,10,0.04513,0.02224,0.06878,0.0002
+"Student 6-layer, generic init., KD vs TF-IDF + linear SVM",,s6g_kd,tfidf_svc,5,0.04569,0.02307,0.06896,0.0
+"Student 6-layer, generic init., hard labels only vs TF-IDF + linear SVM",,s6g_van,tfidf_svc,5,0.04608,0.02348,0.06917,0.0
+"Student ultra-light, KD vs TF-IDF + linear SVM",,lite_kd,tfidf_svc,5,0.06681,0.04378,0.08996,0.0
+"Student ultra-light, hard labels only vs TF-IDF + linear SVM",,lite_van,tfidf_svc,5,0.06395,0.04151,0.08642,0.0

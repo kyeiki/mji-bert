@@ -1,0 +1,9 @@
+MJI Benchmark - on-device IndoBERT inference
+
+Device: 24069PC21G (Android 16)
+Model ditemukan: 1; seq=128, warmup=10, iterasi=100
+(memakai vocab khusus: teacher_fp32.onnx.vocab)
+---- teacher_fp32.onnx (498.1 MB) ----
+load_ms=1069
+RESULT|teacher_fp32.onnx|498.1|272.4|267.0|222.0|377.0|977.1|7.6
+==== SELESAI SEMUA MODEL ====

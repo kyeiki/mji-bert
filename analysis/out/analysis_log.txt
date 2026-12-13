@@ -1,0 +1,186 @@
+== 1. Data dan split
+   13169 baris, 12 label | hash split dihitung ulang 6cc7abec70f531ad, tersimpan 6cc7abec70f531ad -> SAMA
+   ukuran split {'train': 10539, 'val': 1318, 'test': 1312} | prevalensi label paling jauh menyimpang 0.0e+00 dari dataset_stats.json
+   tweet tanpa label (netral): {'train': 4685, 'val': 586, 'test': 589}
+== 2. 83 hasil dimuat: 81 run latih + 2 baseline; total waktu pelatihan+evaluasi 8.9 jam
+   urutan label sama dengan dataset di semua hasil: ya
+== 3. Hitung ulang metrik dari data mentah + probabilitas tersimpan
+   980 perbandingan; selisih terbesar dari metrics.json {'macro_f1': '0.0e+00', 'micro_f1': '0.0e+00', 'hamming': '0.0e+00', 'subset_acc': '0.0e+00'} (contoh kasus terburuk: None)
+   Macro-F1 dengan threshold tetap 0,5 cocok di 164 dari 164 perbandingan
+   threshold yang dituning ulang dari probs_val sama dengan yang tersimpan: 81 dari 81 run
+   F1 dan AUC per label dihitung ulang untuk 83 hasil; selisih terbesar 0.0e+00
+== 4. Tabel utama (mean ± SD antar seed)
+   keluarga             n param(M)    FP32    INT8  val Macro-F1    test Macro-F1   CI pred.        INT8 Macro-F1   Micro-F1 / Hamming / subset
+   tfidf_logreg         0        -       -       -  0.667           0.684           [+0.653, +0.712]                  0.741 / 0.0924 / 0.584
+   tfidf_svc            0        -       -       -  0.665           0.671           [+0.639, +0.697]                  0.735 / 0.0971 / 0.546
+   teacher             10    124.5   498.1   125.3  0.754 ± 0.005   0.746 ± 0.008   [+0.722, +0.767]  0.746 ± 0.006   0.799 / 0.0712 / 0.705
+   s6_kd               10     81.9   327.8    82.4  0.746 ± 0.004   0.722 ± 0.010   [+0.697, +0.746]  0.723 ± 0.010   0.778 / 0.0785 / 0.687
+   s6_van              10     81.9   327.8    82.4  0.745 ± 0.004   0.716 ± 0.010   [+0.689, +0.739]  0.715 ± 0.011   0.774 / 0.0803 / 0.675
+   s6g_kd               5     81.9   327.8    82.4  0.735 ± 0.005   0.716 ± 0.007   [+0.689, +0.741]  0.715 ± 0.008   0.776 / 0.0787 / 0.672
+   s6g_van              5     81.9   327.8    82.4  0.736 ± 0.001   0.717 ± 0.004   [+0.689, +0.741]  0.718 ± 0.007   0.776 / 0.0785 / 0.674
+   lite_kd              5     11.7    47.1    12.4  0.745 ± 0.009   0.737 ± 0.005   [+0.711, +0.760]  0.739 ± 0.005   0.796 / 0.0719 / 0.709
+   lite_van             5     11.7    47.1    12.4  0.746 ± 0.013   0.735 ± 0.012   [+0.708, +0.757]  0.732 ± 0.010   0.790 / 0.0745 / 0.697
+   de25_s6_kd           3     81.9   327.8    82.4  0.727 ± 0.010   0.705 ± 0.001   [+0.677, +0.730]  0.705 ± 0.004   0.766 / 0.0824 / 0.665
+   de25_s6_van          3     81.9   327.8    82.4  0.721 ± 0.005   0.708 ± 0.005   [+0.681, +0.732]  0.706 ± 0.005   0.766 / 0.0836 / 0.654
+   de50_s6_kd           3     81.9   327.8    82.4  0.739 ± 0.004   0.717 ± 0.002   [+0.689, +0.741]  0.717 ± 0.001   0.777 / 0.0792 / 0.682
+   de50_s6_van          3     81.9   327.8    82.4  0.735 ± 0.002   0.709 ± 0.005   [+0.681, +0.734]  0.711 ± 0.005   0.774 / 0.0803 / 0.676
+== 5. Uji berpasangan antar seed (Holm di dalam kelompok: 8 pasangan rencana, 2 pasangan tambahan)
+   metrik: test Macro-F1
+   KD vs hard labels, 6-layer, teacher init.        n=10  beda +0.0067  CI95 [-0.0001, +0.0135]  t p=0.0529  Holm p=0.2644  Wilcoxon p=0.1309  dz=+0.70  menang 7-3
+   KD vs hard labels, 6-layer, generic init.        n= 5  beda -0.0004  CI95 [-0.0085, +0.0077]  t p=0.8982  Holm p=1.0000  Wilcoxon p=1.0000  dz=-0.06  menang 3-2
+   teacher init. vs generic init., 6-layer KD       n= 5  beda -0.0006  CI95 [-0.0193, +0.0181]  t p=0.9320  Holm p=1.0000  Wilcoxon p=1.0000  dz=-0.04  menang 2-3
+   teacher init. vs generic init., 6-layer hard labels n= 5  beda -0.0023  CI95 [-0.0163, +0.0118]  t p=0.6776  Holm p=1.0000  Wilcoxon p=0.8125  dz=-0.20  menang 2-3
+   6-layer KD vs teacher                            n=10  beda -0.0237  CI95 [-0.0319, -0.0155]  t p=0.0001  Holm p=0.0008  Wilcoxon p=0.0020  dz=-2.06  menang 0-10
+   6-layer hard labels vs teacher                   n=10  beda -0.0304  CI95 [-0.0403, -0.0204]  t p=0.0001  Holm p=0.0006  Wilcoxon p=0.0020  dz=-2.18  menang 0-10
+   KD vs hard labels, ultra-light                   n= 5  beda +0.0029  CI95 [-0.0142, +0.0199]  t p=0.6661  Holm p=1.0000  Wilcoxon p=1.0000  dz=+0.21  menang 2-3
+   ultra-light KD vs 6-layer KD                     n= 5  beda +0.0217  CI95 [+0.0097, +0.0337]  t p=0.0073  Holm p=0.0440  Wilcoxon p=0.0625  dz=+2.25  menang 5-0
+   ultra-light KD vs teacher                        n= 5  beda -0.0065  CI95 [-0.0159, +0.0030]  t p=0.1304  Holm p=0.2608  Wilcoxon p=0.0625  dz=-0.85  menang 0-5  (tambahan)
+   ultra-light hard labels vs teacher               n= 5  beda -0.0093  CI95 [-0.0306, +0.0120]  t p=0.2911  Holm p=0.2911  Wilcoxon p=0.4375  dz=-0.54  menang 2-3  (tambahan)
+   metrik: int8 Macro-F1
+   KD vs hard labels, 6-layer, teacher init.        n=10  beda +0.0085  CI95 [+0.0019, +0.0152]  t p=0.0171  Holm p=0.0871  Wilcoxon p=0.0098  dz=+0.92  menang 8-2
+   KD vs hard labels, 6-layer, generic init.        n= 5  beda -0.0030  CI95 [-0.0101, +0.0042]  t p=0.3128  Holm p=1.0000  Wilcoxon p=0.3125  dz=-0.52  menang 2-3
+   teacher init. vs generic init., 6-layer KD       n= 5  beda +0.0022  CI95 [-0.0158, +0.0201]  t p=0.7557  Holm p=1.0000  Wilcoxon p=0.6250  dz=+0.15  menang 3-2
+   teacher init. vs generic init., 6-layer hard labels n= 5  beda -0.0054  CI95 [-0.0214, +0.0106]  t p=0.4030  Holm p=1.0000  Wilcoxon p=0.6250  dz=-0.42  menang 1-4
+   6-layer KD vs teacher                            n=10  beda -0.0227  CI95 [-0.0308, -0.0145]  t p=0.0001  Holm p=0.0010  Wilcoxon p=0.0020  dz=-1.99  menang 0-10
+   6-layer hard labels vs teacher                   n=10  beda -0.0312  CI95 [-0.0412, -0.0212]  t p=0.0001  Holm p=0.0005  Wilcoxon p=0.0020  dz=-2.24  menang 0-10
+   KD vs hard labels, ultra-light                   n= 5  beda +0.0070  CI95 [-0.0076, +0.0215]  t p=0.2542  Holm p=1.0000  Wilcoxon p=0.4375  dz=+0.59  menang 4-1
+   ultra-light KD vs 6-layer KD                     n= 5  beda +0.0222  CI95 [+0.0073, +0.0371]  t p=0.0145  Holm p=0.0871  Wilcoxon p=0.0625  dz=+1.85  menang 5-0
+   ultra-light KD vs teacher                        n= 5  beda -0.0057  CI95 [-0.0124, +0.0010]  t p=0.0765  Holm p=0.1530  Wilcoxon p=0.1250  dz=-1.06  menang 1-4  (tambahan)
+   ultra-light hard labels vs teacher               n= 5  beda -0.0127  CI95 [-0.0287, +0.0033]  t p=0.0922  Holm p=0.1530  Wilcoxon p=0.1250  dz=-0.99  menang 1-4  (tambahan)
+   dibanding paired_tests.csv dari notebook: 16 baris berpasangan; selisih terbesar beda mean 0.0e+00, p 3.5e-18
+== 5b. Terhadap baseline TF-IDF (antar seed, Holm atas 14 uji)
+   teacher  tfidf_logreg n=10  beda +0.0622  CI95 [+0.0567, +0.0677]  terkecil antar seed +0.0496  Holm p=1.3e-08
+   s6_kd    tfidf_logreg n=10  beda +0.0385  CI95 [+0.0312, +0.0458]  terkecil antar seed +0.0172  Holm p=8.0e-06
+   s6_van   tfidf_logreg n=10  beda +0.0318  CI95 [+0.0246, +0.0390]  terkecil antar seed +0.0165  Holm p=3.2e-05
+   s6g_kd   tfidf_logreg n= 5  beda +0.0324  CI95 [+0.0232, +0.0416]  terkecil antar seed +0.0235  Holm p=1.2e-03
+   s6g_van  tfidf_logreg n= 5  beda +0.0328  CI95 [+0.0273, +0.0382]  terkecil antar seed +0.0272  Holm p=3.7e-04
+   lite_kd  tfidf_logreg n= 5  beda +0.0535  CI95 [+0.0468, +0.0602]  terkecil antar seed +0.0471  Holm p=1.5e-04
+   lite_van tfidf_logreg n= 5  beda +0.0506  CI95 [+0.0354, +0.0659]  terkecil antar seed +0.0333  Holm p=1.2e-03
+   teacher  tfidf_svc   n=10  beda +0.0755  CI95 [+0.0700, +0.0810]  terkecil antar seed +0.0629  Holm p=2.5e-09
+   s6_kd    tfidf_svc   n=10  beda +0.0518  CI95 [+0.0445, +0.0591]  terkecil antar seed +0.0305  Holm p=7.4e-07
+   s6_van   tfidf_svc   n=10  beda +0.0451  CI95 [+0.0380, +0.0523]  terkecil antar seed +0.0298  Holm p=2.0e-06
+   s6g_kd   tfidf_svc   n= 5  beda +0.0457  CI95 [+0.0365, +0.0549]  terkecil antar seed +0.0368  Holm p=6.4e-04
+   s6g_van  tfidf_svc   n= 5  beda +0.0461  CI95 [+0.0407, +0.0515]  terkecil antar seed +0.0405  Holm p=1.3e-04
+   lite_kd  tfidf_svc   n= 5  beda +0.0668  CI95 [+0.0601, +0.0736]  terkecil antar seed +0.0604  Holm p=8.3e-05
+   lite_van tfidf_svc   n= 5  beda +0.0640  CI95 [+0.0487, +0.0792]  terkecil antar seed +0.0466  Holm p=9.3e-04
+== 6. ANOVA dua arah 2x2 (inisialisasi x objektif; seed 42-46, n=5 per sel)
+   test macro_f1      initialisation                       F(1,16)= 0.147  p=0.7068  eta_p2=0.009
+   test macro_f1      objective                            F(1,16)= 0.013  p=0.9103  eta_p2=0.001
+   test macro_f1      initialisation x objective           F(1,16)= 0.048  p=0.8286  eta_p2=0.003
+   test micro_f1      initialisation                       F(1,16)= 0.337  p=0.5695  eta_p2=0.021
+   test micro_f1      objective                            F(1,16)= 0.001  p=0.9794  eta_p2=0.000
+   test micro_f1      initialisation x objective           F(1,16)= 0.000  p=0.9880  eta_p2=0.000
+   test hamming       initialisation                       F(1,16)= 2.920  p=0.1068  eta_p2=0.154
+   test hamming       objective                            F(1,16)= 0.095  p=0.7623  eta_p2=0.006
+   test hamming       initialisation x objective           F(1,16)= 0.281  p=0.6032  eta_p2=0.017
+   test subset_acc    initialisation                       F(1,16)= 1.354  p=0.2616  eta_p2=0.078
+   test subset_acc    objective                            F(1,16)= 0.007  p=0.9363  eta_p2=0.000
+   test subset_acc    initialisation x objective           F(1,16)= 0.018  p=0.8941  eta_p2=0.001
+   val macro_f1       initialisation                       F(1,16)=25.874  p=0.0001  eta_p2=0.618
+   val macro_f1       objective                            F(1,16)= 0.143  p=0.7103  eta_p2=0.009
+   val macro_f1       initialisation x objective           F(1,16)= 0.036  p=0.8512  eta_p2=0.002
+   int8 macro_f1      initialisation                       F(1,16)= 0.159  p=0.6953  eta_p2=0.010
+   int8 macro_f1      objective                            F(1,16)= 0.039  p=0.8462  eta_p2=0.002
+   int8 macro_f1      initialisation x objective           F(1,16)= 0.872  p=0.3642  eta_p2=0.052
+   asumsi test macro_f1      Shapiro-Wilk W=0.959 p=0.522 | Levene p=0.619
+   asumsi test micro_f1      Shapiro-Wilk W=0.940 p=0.244 | Levene p=0.779
+   asumsi test hamming       Shapiro-Wilk W=0.975 p=0.864 | Levene p=0.856
+   asumsi test subset_acc    Shapiro-Wilk W=0.963 p=0.597 | Levene p=0.865
+   asumsi val macro_f1       Shapiro-Wilk W=0.932 p=0.169 | Levene p=0.442
+   asumsi int8 macro_f1      Shapiro-Wilk W=0.937 p=0.212 | Levene p=0.839
+   rata-rata marginal test Macro-F1 (seed yang sama): KD 0.7160 vs hard labels 0.7156 | teacher init. 0.7151 vs generic init. 0.7165
+   rata-rata per sel: {('teacher init.', 'KD'): '0.7169', ('teacher init.', 'hard labels'): '0.7124', ('generic init.', 'KD'): '0.7148', ('generic init.', 'hard labels'): '0.7177'}
+== 7. Paired bootstrap tingkat prediksi (10000 resample contoh test; dirata-ratakan antar seed yang berpasangan)
+   KD vs hard labels, 6-layer, teacher init.                                                    n=10  beda +0.0067  CI95 [+0.0015, +0.0119]  p=0.0112
+   KD vs hard labels, 6-layer, generic init.                                                    n= 5  beda -0.0004  CI95 [-0.0066, +0.0060]  p=0.8844
+   teacher init. vs generic init., 6-layer KD                                                   n= 5  beda -0.0006  CI95 [-0.0114, +0.0104]  p=0.9184
+   teacher init. vs generic init., 6-layer hard labels                                          n= 5  beda -0.0023  CI95 [-0.0149, +0.0103]  p=0.7262
+   6-layer KD vs teacher                                                                        n=10  beda -0.0237  CI95 [-0.0354, -0.0120]  p=0.0000
+   6-layer hard labels vs teacher                                                               n=10  beda -0.0304  CI95 [-0.0430, -0.0179]  p=0.0000
+   KD vs hard labels, ultra-light                                                               n= 5  beda +0.0029  CI95 [-0.0079, +0.0136]  p=0.5964
+   ultra-light KD vs 6-layer KD                                                                 n= 5  beda +0.0217  CI95 [+0.0061, +0.0377]  p=0.0070
+   ultra-light KD vs teacher                                                                    n= 5  beda -0.0065  CI95 [-0.0224, +0.0094]  p=0.4276
+   ultra-light hard labels vs teacher                                                           n= 5  beda -0.0093  CI95 [-0.0247, +0.0064]  p=0.2428
+   Teacher: IndoBERT-base (12 layers) vs TF-IDF + logistic regression                           n=10  beda +0.0622  CI95 [+0.0380, +0.0872]  p=0.0000
+   Student 6-layer, teacher init., KD vs TF-IDF + logistic regression                           n=10  beda +0.0385  CI95 [+0.0150, +0.0629]  p=0.0010
+   Student 6-layer, teacher init., hard labels only vs TF-IDF + logistic regression             n=10  beda +0.0318  CI95 [+0.0080, +0.0565]  p=0.0094
+   Student 6-layer, generic init., KD vs TF-IDF + logistic regression                           n= 5  beda +0.0324  CI95 [+0.0085, +0.0568]  p=0.0094
+   Student 6-layer, generic init., hard labels only vs TF-IDF + logistic regression             n= 5  beda +0.0328  CI95 [+0.0091, +0.0566]  p=0.0066
+   Student ultra-light, KD vs TF-IDF + logistic regression                                      n= 5  beda +0.0535  CI95 [+0.0293, +0.0780]  p=0.0000
+   Student ultra-light, hard labels only vs TF-IDF + logistic regression                        n= 5  beda +0.0506  CI95 [+0.0272, +0.0741]  p=0.0000
+   Teacher: IndoBERT-base (12 layers) vs TF-IDF + linear SVM                                    n=10  beda +0.0755  CI95 [+0.0524, +0.0992]  p=0.0000
+   Student 6-layer, teacher init., KD vs TF-IDF + linear SVM                                    n=10  beda +0.0518  CI95 [+0.0290, +0.0752]  p=0.0000
+   Student 6-layer, teacher init., hard labels only vs TF-IDF + linear SVM                      n=10  beda +0.0451  CI95 [+0.0222, +0.0688]  p=0.0002
+   Student 6-layer, generic init., KD vs TF-IDF + linear SVM                                    n= 5  beda +0.0457  CI95 [+0.0231, +0.0690]  p=0.0000
+   Student 6-layer, generic init., hard labels only vs TF-IDF + linear SVM                      n= 5  beda +0.0461  CI95 [+0.0235, +0.0692]  p=0.0000
+   Student ultra-light, KD vs TF-IDF + linear SVM                                               n= 5  beda +0.0668  CI95 [+0.0438, +0.0900]  p=0.0000
+   Student ultra-light, hard labels only vs TF-IDF + linear SVM                                 n= 5  beda +0.0640  CI95 [+0.0415, +0.0864]  p=0.0000
+== 8. Diagnosis epoch (batas atas 8 epoch, patience 2)
+   keluarga                 n   epoch   di batas   terbaik di   kenaikan epoch kenaikan epoch
+                              rata-rata    8 epoch  epoch akhir akhir (rata-rata)   akhir (maks)
+   teacher                 10     7.7          8            3          -0.0001         0.0039
+   s6_kd                   10     7.4          7            4           0.0016         0.0053
+   s6_van                  10     7.0          5            1          -0.0003         0.0042
+   s6g_kd                   5     8.0          5            4           0.0028         0.0053
+   s6g_van                  5     7.6          4            3           0.0023         0.0052
+   lite_kd                  5     8.0          5            4           0.0034         0.0108
+   lite_van                 5     7.8          4            4           0.0014         0.0062
+   de25_s6_kd               3     8.0          3            3           0.0028         0.0047
+   de25_s6_van              3     7.7          2            2           0.0026         0.0037
+   de50_s6_kd               3     8.0          3            1           0.0009         0.0035
+   de50_s6_van              3     8.0          3            0           0.0022         0.0055
+== 9. Sensitivitas (seed 42)
+   6-layer KD     alpha x T     a=0.25, T=1      val 0.7438 (+0.0027)  test 0.7206 (-0.0002)  8 epoch
+   6-layer KD     alpha x T     a=0.25, T=2      val 0.7424 (+0.0012)  test 0.7209 (+0.0001)  8 epoch
+   6-layer KD     alpha x T     a=0.25, T=4      val 0.7440 (+0.0028)  test 0.7231 (+0.0022)  8 epoch
+   6-layer KD     alpha x T     a=0.5, T=1       val 0.7440 (+0.0029)  test 0.7172 (-0.0036)  7 epoch
+   6-layer KD     alpha x T     a=0.5, T=2       val 0.7412 (+0.0000)  test 0.7208 (+0.0000)  8 epoch
+   6-layer KD     alpha x T     a=0.5, T=4       val 0.7406 (-0.0006)  test 0.7216 (+0.0007)  8 epoch
+   6-layer KD     alpha x T     a=0.75, T=1      val 0.7408 (-0.0004)  test 0.7189 (-0.0019)  8 epoch
+   6-layer KD     alpha x T     a=0.75, T=2      val 0.7394 (-0.0017)  test 0.7242 (+0.0033)  7 epoch
+   6-layer KD     alpha x T     a=0.75, T=4      val 0.7381 (-0.0031)  test 0.7180 (-0.0028)  7 epoch
+   6-layer KD     layers        2                val 0.6865 (-0.0546)  test 0.6877 (-0.0332)  8 epoch
+   6-layer KD     layers        4                val 0.7357 (-0.0054)  test 0.7272 (+0.0063)  8 epoch
+   6-layer KD     layers        6                val 0.7412 (+0.0000)  test 0.7208 (+0.0000)  8 epoch
+   6-layer KD     learning rate 1e-5             val 0.7364 (-0.0047)  test 0.6974 (-0.0234)  4 epoch
+   6-layer KD     learning rate 2e-5             val 0.7412 (+0.0000)  test 0.7208 (+0.0000)  8 epoch
+   6-layer KD     learning rate 5e-5             val 0.7463 (+0.0051)  test 0.7107 (-0.0101)  8 epoch
+   ultra-light KD alpha x T     a=0.25, T=3      val 0.7439 (-0.0078)  test 0.7252 (-0.0180)  8 epoch
+   ultra-light KD alpha x T     a=0.5, T=2       val 0.7554 (+0.0037)  test 0.7301 (-0.0132)  8 epoch
+   ultra-light KD alpha x T     a=0.5, T=3       val 0.7517 (+0.0000)  test 0.7433 (+0.0000)  8 epoch
+   ultra-light KD alpha x T     a=0.5, T=4       val 0.7570 (+0.0053)  test 0.7413 (-0.0020)  8 epoch
+   ultra-light KD alpha x T     a=0.75, T=3      val 0.7530 (+0.0013)  test 0.7324 (-0.0109)  8 epoch
+   ultra-light KD learning rate 2e-5             val 0.7021 (-0.0496)  test 0.7022 (-0.0411)  8 epoch
+   ultra-light KD learning rate 5e-5             val 0.7412 (-0.0106)  test 0.7428 (-0.0005)  8 epoch
+   ultra-light KD learning rate 1e-4             val 0.7517 (+0.0000)  test 0.7433 (+0.0000)  8 epoch
+   ultra-light KD learning rate 2e-4             val 0.6205 (-0.1313)  test 0.6407 (-0.1025)  4 epoch
+== 10. Data efficiency (6-layer, seed 42-44, pasangan seed sama)
+   100% (10539 baris): KD 0.717 ± 0.008  hard labels 0.714 ± 0.007  beda +0.0030 per seed [+0.0091 -0.0004 +0.0003]  p=0.430
+    50% ( 5270 baris): KD 0.717 ± 0.002  hard labels 0.709 ± 0.005  beda +0.0079 per seed [+0.0054 +0.0123 +0.0059]  p=0.072
+    25% ( 2635 baris): KD 0.705 ± 0.001  hard labels 0.708 ± 0.005  beda -0.0032 per seed [-0.0028 -0.0076 +0.0008]  p=0.321
+== 11. F1 per label di test (mean ± SD antar seed)
+   label           positif | TF-IDF LogReg          | teacher                | 6-layer KD             | ultra-light KD         | AUC teacher / 6L KD / lite KD
+   HS                  551 | 0.807                  | 0.864 ± 0.005          | 0.845 ± 0.005          | 0.865 ± 0.002          | 0.936 / 0.926 / 0.933
+   Abusive             514 | 0.869                  | 0.912 ± 0.005          | 0.902 ± 0.005          | 0.907 ± 0.006          | 0.975 / 0.970 / 0.974
+   HS_Individual       354 | 0.705                  | 0.761 ± 0.008          | 0.733 ± 0.008          | 0.753 ± 0.009          | 0.917 / 0.901 / 0.909
+   HS_Group            197 | 0.680                  | 0.717 ± 0.011          | 0.681 ± 0.016          | 0.694 ± 0.013          | 0.921 / 0.905 / 0.917
+   HS_Religion          78 | 0.619                  | 0.690 ± 0.019          | 0.659 ± 0.020          | 0.707 ± 0.004          | 0.952 / 0.941 / 0.939
+   HS_Race              57 | 0.691                  | 0.797 ± 0.020          | 0.773 ± 0.025          | 0.755 ± 0.015          | 0.976 / 0.964 / 0.971
+   HS_Physical          33 | 0.538                  | 0.575 ± 0.040          | 0.558 ± 0.045          | 0.567 ± 0.029          | 0.917 / 0.923 / 0.912
+   HS_Gender            30 | 0.545                  | 0.650 ± 0.046          | 0.618 ± 0.026          | 0.626 ± 0.048          | 0.966 / 0.959 / 0.957
+   HS_Other            371 | 0.753                  | 0.807 ± 0.007          | 0.793 ± 0.009          | 0.816 ± 0.011          | 0.932 / 0.925 / 0.930
+   HS_Weak             335 | 0.668                  | 0.739 ± 0.010          | 0.710 ± 0.010          | 0.739 ± 0.006          | 0.912 / 0.897 / 0.906
+   HS_Moderate         169 | 0.593                  | 0.657 ± 0.014          | 0.632 ± 0.017          | 0.649 ± 0.024          | 0.909 / 0.893 / 0.908
+   HS_Strong            47 | 0.738                  | 0.786 ± 0.024          | 0.765 ± 0.011          | 0.771 ± 0.034          | 0.975 / 0.973 / 0.973
+== 12. FP32 vs INT8 (kuantisasi dinamis; semua MatMul berbobot terkuantisasi)
+   teacher                n=10   498.1 -> 125.3 MB (-74.8%)  Macro-F1 0.7461 -> 0.7458  FP32-INT8 +0.0003  perubahan terbesar satu seed 0.0054  p=0.697  |Δprob| 0.0032
+   s6_kd                  n=10   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7224 -> 0.7231  FP32-INT8 -0.0007  perubahan terbesar satu seed 0.0021  p=0.107  |Δprob| 0.0028
+   s6_van                 n=10   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7158 -> 0.7146  FP32-INT8 +0.0012  perubahan terbesar satu seed 0.0049  p=0.198  |Δprob| 0.0028
+   s6g_kd                 n= 5   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7163 -> 0.7148  FP32-INT8 +0.0015  perubahan terbesar satu seed 0.0054  p=0.213  |Δprob| 0.0029
+   s6g_van                n= 5   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7167 -> 0.7177  FP32-INT8 -0.0010  perubahan terbesar satu seed 0.0051  p=0.428  |Δprob| 0.0028
+   lite_kd                n= 5    47.1 ->  12.4 MB (-73.8%)  Macro-F1 0.7374 -> 0.7391  FP32-INT8 -0.0017  perubahan terbesar satu seed 0.0051  p=0.407  |Δprob| 0.0162
+   lite_van               n= 5    47.1 ->  12.4 MB (-73.8%)  Macro-F1 0.7346 -> 0.7322  FP32-INT8 +0.0024  perubahan terbesar satu seed 0.0082  p=0.399  |Δprob| 0.0173
+   de25_s6_kd             n= 3   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7047 -> 0.7049  FP32-INT8 -0.0001  perubahan terbesar satu seed 0.0036  p=0.955  |Δprob| 0.0029
+   de25_s6_van            n= 3   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7079 -> 0.7059  FP32-INT8 +0.0020  perubahan terbesar satu seed 0.0032  p=0.083  |Δprob| 0.0031
+   de50_s6_kd             n= 3   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7168 -> 0.7169  FP32-INT8 -0.0000  perubahan terbesar satu seed 0.0006  p=0.941  |Δprob| 0.0030
+   de50_s6_van            n= 3   327.8 ->  82.4 MB (-74.9%)  Macro-F1 0.7090 -> 0.7106  FP32-INT8 -0.0016  perubahan terbesar satu seed 0.0022  p=0.050  |Δprob| 0.0030

@@ -1,0 +1,19 @@
+dv,effect,df,ss,F,p,partial_eta2,df_err,ss_err
+test macro_f1,initialisation,1,1e-05,0.1466,0.70684,0.00908,16,0.00113
+test macro_f1,objective,1,0.0,0.01311,0.91028,0.00082,16,0.00113
+test macro_f1,initialisation x objective,1,0.0,0.04845,0.82857,0.00302,16,0.00113
+test micro_f1,initialisation,1,1e-05,0.33734,0.56946,0.02065,16,0.00027
+test micro_f1,objective,1,0.0,0.00069,0.9794,4e-05,16,0.00027
+test micro_f1,initialisation x objective,1,0.0,0.00023,0.98798,1e-05,16,0.00027
+test hamming,initialisation,1,1e-05,2.91983,0.10682,0.15433,16,8e-05
+test hamming,objective,1,0.0,0.09468,0.76228,0.00588,16,8e-05
+test hamming,initialisation x objective,1,0.0,0.28122,0.60319,0.01727,16,8e-05
+test subset_acc,initialisation,1,0.00021,1.35408,0.26163,0.07803,16,0.00254
+test subset_acc,objective,1,0.0,0.00659,0.9363,0.00041,16,0.00254
+test subset_acc,initialisation x objective,1,0.0,0.01831,0.89406,0.00114,16,0.00254
+val macro_f1,initialisation,1,0.00037,25.8745,0.00011,0.61791,16,0.00023
+val macro_f1,objective,1,0.0,0.14294,0.71034,0.00885,16,0.00023
+val macro_f1,initialisation x objective,1,0.0,0.03633,0.85123,0.00227,16,0.00023
+int8 macro_f1,initialisation,1,1e-05,0.15906,0.6953,0.00984,16,0.0013
+int8 macro_f1,objective,1,0.0,0.03886,0.84621,0.00242,16,0.0013
+int8 macro_f1,initialisation x objective,1,7e-05,0.87218,0.36423,0.05169,16,0.0013

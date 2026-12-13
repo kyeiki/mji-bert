@@ -1,0 +1,16 @@
+{
+ "teacher": {
+  "vocab_tokens": 30521,
+  "vocab_file_lines": 30521,
+  "unk_rate": 0.0005477051155657794,
+  "truncated_frac": 0.0,
+  "mean_len": 27.387
+ },
+ "lite": {
+  "vocab_tokens": 29999,
+  "vocab_file_lines": 29999,
+  "unk_rate": 0.0005472056033853787,
+  "truncated_frac": 0.0,
+  "mean_len": 27.412
+ }
+}

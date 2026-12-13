@@ -1,0 +1,30 @@
+--------- beginning of main
+12-13 11:19:44.468 32232 32232 D MJI_BENCH: MJI Benchmark - on-device IndoBERT inference
+12-13 11:19:44.778 32232 15787 D MJI_BENCH: Device: 24069PC21G (Android 16)
+12-13 11:19:44.780 32232 15787 D MJI_BENCH: Model ditemukan: 6; seq=128, warmup=10, iterasi=100
+12-13 11:19:44.976 32232 15787 D MJI_BENCH: (memakai vocab khusus: student6_fp32.onnx.vocab)
+12-13 11:19:45.050 32232 15787 D MJI_BENCH: ---- student6_fp32.onnx (327.8 MB) ----
+12-13 11:19:45.634 32232 15787 D MJI_BENCH: load_ms=585
+12-13 11:19:55.772 32232 15787 D MJI_BENCH: RESULT|student6_fp32.onnx|327.8|92.0|94.0|83.0|96.0|639.2|7.4
+12-13 11:19:55.812 32232 15787 D MJI_BENCH: (memakai vocab khusus: student6_int8.onnx.vocab)
+12-13 11:19:55.812 32232 15787 D MJI_BENCH: ---- student6_int8.onnx (82.4 MB) ----
+12-13 11:19:56.112 32232 15787 D MJI_BENCH: load_ms=301
+12-13 11:19:59.211 32232 15787 D MJI_BENCH: RESULT|student6_int8.onnx|82.4|27.6|28.0|26.0|30.0|439.8|10.8
+12-13 11:19:59.259 32232 15787 D MJI_BENCH: (memakai vocab khusus: student_lite_fp32.onnx.vocab)
+12-13 11:19:59.259 32232 15787 D MJI_BENCH: ---- student_lite_fp32.onnx (47.1 MB) ----
+12-13 11:19:59.829 32232 15787 D MJI_BENCH: load_ms=570
+12-13 11:20:22.639 32232 15787 D MJI_BENCH: RESULT|student_lite_fp32.onnx|47.1|204.5|204.0|203.0|215.0|572.1|14.1
+12-13 11:20:22.671 32232 15787 D MJI_BENCH: (memakai vocab khusus: student_lite_int8.onnx.vocab)
+12-13 11:20:22.672 32232 15787 D MJI_BENCH: ---- student_lite_int8.onnx (12.4 MB) ----
+12-13 11:20:23.255 32232 15787 D MJI_BENCH: load_ms=583
+12-13 11:20:35.164 32232 15787 D MJI_BENCH: RESULT|student_lite_int8.onnx|12.4|105.4|129.0|59.0|134.0|568.7|17.5
+12-13 11:20:35.223 32232 15787 D MJI_BENCH: (memakai vocab khusus: teacher_fp32.onnx.vocab)
+12-13 11:20:35.223 32232 15787 D MJI_BENCH: ---- teacher_fp32.onnx (498.1 MB) ----
+12-13 11:20:36.200 32232 15787 D MJI_BENCH: load_ms=977
+12-13 11:21:01.598 32232 15787 D MJI_BENCH: RESULT|teacher_fp32.onnx|498.1|232.4|205.0|202.0|368.0|1022.8|20.9
+12-13 11:21:01.680 32232 15787 D MJI_BENCH: (memakai vocab khusus: teacher_int8.onnx.vocab)
+12-13 11:21:01.680 32232 15787 D MJI_BENCH: ---- teacher_int8.onnx (125.3 MB) ----
+12-13 11:21:02.604 32232 15787 D MJI_BENCH: load_ms=923
+12-13 11:21:14.387 32232 15787 D MJI_BENCH: RESULT|teacher_int8.onnx|125.3|103.8|92.0|56.0|140.0|664.3|24.4
+12-13 11:21:14.450 32232 15787 D MJI_BENCH: ==== SELESAI SEMUA MODEL ====
+12-13 11:21:14.451 32232 15787 D MJI_BENCH: results.txt tersimpan di /storage/emulated/0/Android/data/com.mji.benchmark/files

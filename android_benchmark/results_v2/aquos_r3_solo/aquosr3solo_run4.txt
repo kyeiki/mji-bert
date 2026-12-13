@@ -1,0 +1,9 @@
+MJI Benchmark - on-device IndoBERT inference
+
+Device: SHV44 (Android 11)
+Model ditemukan: 1; seq=128, warmup=10, iterasi=100
+(memakai vocab khusus: student_lite_int8.onnx.vocab)
+---- student_lite_int8.onnx (12.4 MB) ----
+load_ms=605
+RESULT|student_lite_int8.onnx|12.4|95.2|92.0|84.0|139.0|160.6|7.7
+==== SELESAI SEMUA MODEL ====

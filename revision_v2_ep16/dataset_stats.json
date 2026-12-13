@@ -1,0 +1,90 @@
+{
+ "split_hash": "6cc7abec70f531ad",
+ "split_seed": 42,
+ "rows": {
+  "train": 10539,
+  "val": 1318,
+  "test": 1312
+ },
+ "groups": {
+  "train": 10323,
+  "val": 1291,
+  "test": 1289
+ },
+ "neutral_rows": {
+  "all": 5860,
+  "train": 4685,
+  "val": 586,
+  "test": 589
+ },
+ "max_prevalence_dev": 0.0449,
+ "prevalence_dev_worst_label": "val",
+ "duplicates": {
+  "rows": 13169,
+  "unique_groups": 12903,
+  "duplicate_groups": 238,
+  "rows_in_duplicate_groups": 504,
+  "redundant_rows": 266,
+  "largest_group": 10,
+  "groups_with_conflicting_labels": 36,
+  "exact_duplicate_rows_after_cleaning": 153
+ },
+ "prevalence": {
+  "all": {
+   "HS": 0.4223,
+   "Abusive": 0.3829,
+   "HS_Individual": 0.2715,
+   "HS_Group": 0.1508,
+   "HS_Religion": 0.0602,
+   "HS_Race": 0.043,
+   "HS_Physical": 0.0245,
+   "HS_Gender": 0.0232,
+   "HS_Other": 0.284,
+   "HS_Weak": 0.2569,
+   "HS_Moderate": 0.1295,
+   "HS_Strong": 0.0359
+  },
+  "train": {
+   "HS": 0.4229,
+   "Abusive": 0.3806,
+   "HS_Individual": 0.2718,
+   "HS_Group": 0.1511,
+   "HS_Religion": 0.0604,
+   "HS_Race": 0.0429,
+   "HS_Physical": 0.0245,
+   "HS_Gender": 0.0232,
+   "HS_Other": 0.2845,
+   "HS_Weak": 0.2573,
+   "HS_Moderate": 0.1296,
+   "HS_Strong": 0.036
+  },
+  "val": {
+   "HS": 0.4196,
+   "Abusive": 0.393,
+   "HS_Individual": 0.2701,
+   "HS_Group": 0.1495,
+   "HS_Religion": 0.0592,
+   "HS_Race": 0.0432,
+   "HS_Physical": 0.0243,
+   "HS_Gender": 0.0243,
+   "HS_Other": 0.2815,
+   "HS_Weak": 0.2549,
+   "HS_Moderate": 0.129,
+   "HS_Strong": 0.0357
+  },
+  "test": {
+   "HS": 0.42,
+   "Abusive": 0.3918,
+   "HS_Individual": 0.2698,
+   "HS_Group": 0.1502,
+   "HS_Religion": 0.0595,
+   "HS_Race": 0.0434,
+   "HS_Physical": 0.0252,
+   "HS_Gender": 0.0229,
+   "HS_Other": 0.2828,
+   "HS_Weak": 0.2553,
+   "HS_Moderate": 0.1288,
+   "HS_Strong": 0.0358
+  }
+ }
+}
